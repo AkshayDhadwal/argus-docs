@@ -2,7 +2,7 @@
 
 Install the Argus agent on a Linux or Windows server with one command, and confirm it's reporting.
 
-<figure class="argus-video"><video controls preload="none" poster="../../videos/add-linux-server.jpg" src="../../videos/add-linux-server.mp4"></video><figcaption>In Argus click Servers, then Add a server; keep the label "servers", choose Linux x86_64 and One; click Create install command and copy it; paste it into an SSH session on the server and run it; return to the browser and watch Agent enrolled, Server identified and Sending data turn green; click Open the server.</figcaption></figure>
+<figure class="argus-video"><video controls preload="none" poster="../../videos/add-linux-server.jpg" src="../../videos/add-linux-server.mp4"></video><figcaption>Adding a Linux server, from install command to first data</figcaption></figure>
 
 ## Before you start
 

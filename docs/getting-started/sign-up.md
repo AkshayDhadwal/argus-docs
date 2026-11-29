@@ -2,7 +2,7 @@
 
 Create an Argus account with your email or Google, confirm your address, and protect it with two-factor sign-in.
 
-<figure class="argus-video"><video controls preload="none" poster="../../videos/sign-up.jpg" src="../../videos/sign-up.mp4"></video><figcaption>Open onebyphantom.com, click Start free, enter a work email and a password, click Create account, land on the Add a server page, then open the confirmation email and click the link.</figcaption></figure>
+<figure class="argus-video"><video controls preload="none" poster="../../videos/sign-up.jpg" src="../../videos/sign-up.mp4"></video><figcaption>Creating an Argus account</figcaption></figure>
 
 ## Create an account
 

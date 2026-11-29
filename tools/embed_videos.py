@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
+CAPTIONS = {'sign-up': 'Creating an Argus account', 'add-linux-server': 'Adding a Linux server, from install command to first data', 'tour-dashboard': 'A tour of the fleet ledger, a server page and logs', 'incidents': 'Working an incident: acknowledge, snooze, resolve', 'alert-rules': 'Alert rules: presets and your own rules', 'monitoring-setup': 'Discovered services and the Monitoring setup panel', 'invite-teammate': 'Inviting a teammate and choosing their role'}
 PAT = re.compile(r"<!--\s*video:\s*([a-z0-9-]+)\s*\|\s*(.*?)\s*-->")
 
 for md in DOCS.rglob("*.md"):
@@ -20,7 +21,7 @@ for md in DOCS.rglob("*.md"):
         name, desc = m.group(1), m.group(2)
         if not (DOCS / "videos" / f"{name}.mp4").exists():
             return m.group(0)  # not recorded yet: keep the (invisible) placeholder, no broken player
-        caption = desc.rstrip(".") + "."
+        caption = CAPTIONS.get(name, desc.rstrip("."))
         return (f'<figure class="argus-video"><video controls preload="none" poster="{up}videos/{name}.jpg" '
                 f'src="{up}videos/{name}.mp4"></video><figcaption>{caption}</figcaption></figure>')
     new = PAT.sub(figure, text)
