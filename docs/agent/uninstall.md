@@ -22,10 +22,12 @@ After 2 minutes you can also **Remove this server** from the fleet. Its change h
 
     This stops and removes the `obs-agent` and `obs-agent-helper` services, and deletes `/opt/obs-agent`, `/var/lib/obs-agent` (including the server's identity) and `/run/obs-agent`.
 
+    It also undoes what the helper added: it removes the Argus nginx status page (checking nginx's configuration before reloading, and putting the file back if nginx would fail without it) and drops the read-only `argus_monitor` database users it created. Add `--keep-db-users` to leave those users in place.
+
     It keeps:
 
     - The `obs-agent` system user. Delete it with `sudo userdel obs-agent` if you want.
-    - `/etc/obs-agent/credentials`, if it exists (see below).
+    - Database credentials you entered yourself in `/etc/obs-agent/credentials`.
 
 === "Windows"
 
@@ -50,9 +52,9 @@ sudo rm -rf /opt/obs-agent /var/lib/obs-agent /run/obs-agent
 
 On OpenRC or SysV hosts, stop the service and remove `/etc/init.d/obs-agent` instead of the systemd units. The log there is `/var/log/obs-agent.log`.
 
-## 3. Clean up what the helper added (Linux)
+## 3. Clean up what the helper added (older installs, Linux)
 
-The uninstaller doesn't undo these. Check whether they exist on your server.
+The uninstaller in install packages downloaded since 29 November 2026 does this for you. If you installed earlier, or removed the agent by hand, check whether these exist on your server.
 
 **Database monitoring users.** If the helper created a read-only `argus_monitor` user, drop it and delete the credentials folder:
 
