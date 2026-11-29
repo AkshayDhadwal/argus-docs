@@ -2,7 +2,7 @@
 
 What appears after you connect a server, when it appears, and where to find it.
 
-<!-- video: tour-dashboard | Open the Fleet page and point out the Getting started checklist, the health strips with change pins, and the server cards; drag across a strip to explain a time window; click a server and scroll through its charts, What changed, Recent logs, Installed services and Forecast. -->
+<figure class="argus-video"><video controls preload="none" poster="../../videos/tour-dashboard.jpg" src="../../videos/tour-dashboard.mp4"></video><figcaption>A tour of the fleet ledger, a server page and logs</figcaption></figure>
 
 ## What appears when
 

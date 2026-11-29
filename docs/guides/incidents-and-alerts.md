@@ -2,7 +2,7 @@
 
 How alerts become incidents, how to read an incident, and how to acknowledge, snooze and resolve it.
 
-<!-- video: incidents | Open Incidents, click an open incident, read What's happening and the server's 24-hour ledger, open Likely causes and expand How this was scored, then click Acknowledge, choose Snooze pages for 1 h, and finally click Resolve. -->
+<figure class="argus-video"><video controls preload="none" poster="../../videos/incidents.jpg" src="../../videos/incidents.mp4"></video><figcaption>Working an incident: acknowledge, snooze, resolve</figcaption></figure>
 
 ## Alerts and incidents
 

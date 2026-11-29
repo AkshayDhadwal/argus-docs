@@ -217,12 +217,33 @@ def login_state(browser):
     return state
 
 
+def reset_app1(browser, state):
+    """Make the add-a-server take repeatable: retire the app-1 a previous take enrolled (Stop monitoring, then
+    Remove after the 2-minute grace, through the app's own endpoints) and give the container a fresh identity."""
+    ctx = browser.new_context(storage_state=state)
+    p = ctx.new_page()
+    p.goto(BASE + "/hosts")
+    hrefs = p.eval_on_selector_all("a[href^='/hosts/']", "els => els.filter(e => e.textContent.trim() === 'app-1').map(e => e.getAttribute('href'))")
+    hdr = {"Origin": BASE}
+    for h in dict.fromkeys(hrefs):
+        ctx.request.post(BASE + h + "/stop", form={"confirm": "app-1"}, headers=hdr, max_redirects=0)
+    subprocess.run(["docker", "compose", "--profile", "hosts", "rm", "-sf", "app-1"], cwd=DEMO, capture_output=True)
+    subprocess.run(["docker", "volume", "rm", "-f", "argus-demo_app1-id"], capture_output=True)
+    if hrefs:
+        print("app-1: stopped old enrollment; waiting 2.5 min to remove it")
+        time.sleep(150)
+        for h in dict.fromkeys(hrefs):
+            ctx.request.post(BASE + h + "/remove", form={"confirm": "app-1"}, headers=hdr, max_redirects=0)
+    ctx.close()
+
+
 def record(browser, name, state):
     fn, needs_login = SCENES[name]
     d = WORK / name
     shutil.rmtree(d, ignore_errors=True)
     ctx = browser.new_context(viewport={"width": W, "height": H}, record_video_dir=str(d), record_video_size={"width": W, "height": H},
-                              storage_state=state if needs_login else None, color_scheme="light")
+                              storage_state=state if needs_login else None, color_scheme="light",
+                              bypass_csp=True)  # the app's CSP blocks the injected caption/cursor styles (recording only)
     ctx.add_init_script(OVERLAY)
     page = ctx.new_page()
     t0 = time.time()
@@ -246,7 +267,11 @@ def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         state = login_state(browser)
+        if "add-linux-server" in names:  # last, after a reset, so other scenes never show a retired app-1
+            names = [n for n in names if n != "add-linux-server"] + ["add-linux-server"]
         for n in names:
+            if n == "add-linux-server":
+                reset_app1(browser, state)
             record(browser, n, state)
         browser.close()
 

@@ -2,7 +2,7 @@
 
 The built-in rules, the sensitivity presets, and how to edit rules or add your own.
 
-<!-- video: alert-rules | Open Alert rules, compare the Aggressive, Normal and Relaxed presets and click Use Relaxed; expand Edit on High CPU and change the threshold; then scroll to New rule, create a log pattern rule for "Out of memory" with at least 1 line within 5m, and see it in the list. -->
+<figure class="argus-video"><video controls preload="none" poster="../../videos/alert-rules.jpg" src="../../videos/alert-rules.mp4"></video><figcaption>Alert rules: presets and your own rules</figcaption></figure>
 
 Every workspace starts with a set of rules that are on by default. Rules apply to every server in the workspace and are checked every 30 seconds. When a rule matches, an alert fires and joins an [incident](incidents-and-alerts.md).
 

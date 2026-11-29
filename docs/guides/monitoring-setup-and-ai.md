@@ -2,7 +2,7 @@
 
 How Argus decides what to monitor on each server, how to approve changes to it, and how the optional AI audit helps.
 
-<!-- video: monitoring-setup | Open a server page and scroll to Monitoring setup; show the Current configuration table; click Run AI audit and watch What the AI did fill in step by step; review the Proposed change table and click Approve and apply; open a setup task, follow its steps on the server, and click I did this. -->
+<figure class="argus-video"><video controls preload="none" poster="../../videos/monitoring-setup.jpg" src="../../videos/monitoring-setup.mp4"></video><figcaption>Discovered services and the Monitoring setup panel</figcaption></figure>
 
 ## Service discovery
 

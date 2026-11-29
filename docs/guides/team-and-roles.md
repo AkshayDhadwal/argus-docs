@@ -2,7 +2,7 @@
 
 Invite teammates, choose what each person can do, and review who did what in the audit log.
 
-<!-- video: invite-teammate | Open Admin, scroll to Users, type a teammate's email, choose the responder role and click Invite; copy the one-time setup link; open it in a private window, set a password, and land on the Fleet page as the new member. -->
+<figure class="argus-video"><video controls preload="none" poster="../../videos/invite-teammate.jpg" src="../../videos/invite-teammate.mp4"></video><figcaption>Inviting a teammate and choosing their role</figcaption></figure>
 
 ## Roles
 
