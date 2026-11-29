@@ -1,0 +1,38 @@
+# Builds the site on every push and pull request; deploys main to https://docs.onebyphantom.com.
+# AWS access: GitHub OIDC -> a role that only this repo's main branch can assume and that can only sync the
+# docs bucket and invalidate the docs CDN (no stored keys). Repo variables: AWS_ROLE_ARN, DOCS_BUCKET, DOCS_DISTRIBUTION.
+name: Docs
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: docs-${{ github.ref }}, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: site, retention-days: 7 }
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions: { id-token: write, contents: read }
+    environment: { name: docs, url: "https://docs.onebyphantom.com" }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: site }
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.AWS_ROLE_ARN }}", aws-region: ap-south-1 }
+      - name: Upload
+        run: |
+          aws s3 sync site/ "s3://${{ vars.DOCS_BUCKET }}/" --delete --exclude "videos/*" --cache-control "public, max-age=300" --only-show-errors
+          aws s3 sync site/videos/ "s3://${{ vars.DOCS_BUCKET }}/videos/" --delete --cache-control "public, max-age=86400" --only-show-errors
+          aws cloudfront create-invalidation --distribution-id "${{ vars.DOCS_DISTRIBUTION }}" --paths "/*" --query Invalidation.Id --output text

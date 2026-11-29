@@ -1,0 +1,9 @@
+/* Argus brand on top of Material: deep slate header, green accent (the "eye" of the logo). */
+:root, [data-md-color-scheme="default"] { --md-primary-fg-color: #14181f; --md-primary-fg-color--light: #2a313d; --md-primary-fg-color--dark: #0b0e13;
+  --md-accent-fg-color: #1f9d62; --md-typeset-a-color: #2a62d4; }
+[data-md-color-scheme="slate"] { --md-primary-fg-color: #0f1217; --md-accent-fg-color: #3ccf8e; --md-typeset-a-color: #7aa5ff; --md-default-bg-color: #12161c; }
+.md-header__title { letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+/* Walkthrough videos */
+.argus-video { margin: 1.2em 0 1.6em; }
+.argus-video video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--md-default-fg-color--lightest); background: #0b0e13; }
+.argus-video figcaption { font-size: .75rem; color: var(--md-default-fg-color--light); margin-top: .4em; }

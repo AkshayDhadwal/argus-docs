@@ -1,0 +1,103 @@
+site_name: Argus Docs
+site_url: https://docs.onebyphantom.com/
+site_description: Connect your servers to Argus, see every change next to their health, and get alerted when something goes wrong.
+repo_url: https://github.com/AkshayDhadwal/argus-docs
+repo_name: argus-docs
+edit_uri: edit/main/docs/
+copyright: Argus · <a href="https://onebyphantom.com/">onebyphantom.com</a> · <a href="https://status.onebyphantom.com/">Status</a>
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: { icon: material/weather-night, name: Dark theme }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: { icon: material/weather-sunny, name: Light theme }
+  font: false # system fonts: no request to Google Fonts
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - toc.follow
+
+extra_css:
+  - stylesheets/argus.css
+
+extra:
+  generator: false
+  social:
+    - icon: material/monitor-dashboard
+      link: https://onebyphantom.com/
+      name: Open Argus
+    - icon: material/list-status
+      link: https://status.onebyphantom.com/
+      name: Status
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed: { alternate_style: true }
+  - pymdownx.highlight: { anchor_linenums: true }
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.snippets
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Sign up and sign in: getting-started/sign-up.md
+      - Add a server: getting-started/add-a-server.md
+      - Your first hour: getting-started/first-hour.md
+  - Guides:
+      - Servers: guides/servers.md
+      - Logs: guides/logs.md
+      - Incidents and alerts: guides/incidents-and-alerts.md
+      - Alert rules: guides/alert-rules.md
+      - Notifications: guides/notifications.md
+      - Deploy markers: guides/deploys.md
+      - Capacity and forecasts: guides/capacity.md
+      - Security findings: guides/security.md
+      - Integrations: guides/integrations.md
+      - Monitoring setup and AI audit: guides/monitoring-setup-and-ai.md
+      - Team and roles: guides/team-and-roles.md
+      - Account and workspace: guides/account-and-workspace.md
+  - Agent:
+      - How it works: agent/how-it-works.md
+      - What is collected: agent/what-is-collected.md
+      - Updates: agent/updates.md
+      - Uninstall: agent/uninstall.md
+      - Troubleshooting: agent/troubleshooting.md
+  - Reference:
+      - Limits and retention: reference/limits-and-retention.md
+      - Supported platforms: reference/supported-platforms.md
+      - FAQ: reference/faq.md
+      - Service status: reference/status.md
+  - Security and privacy: security-and-privacy.md
+
+plugins:
+  - search
+
+not_in_nav: |
+  /videos/

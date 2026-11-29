@@ -1,0 +1,9 @@
+.venv/
+site/
+videos/out/
+videos/.work/
+__pycache__/
+videos/demo/bin/
+videos/demo/secrets/
+videos/demo/pki/
+videos/demo/dist/

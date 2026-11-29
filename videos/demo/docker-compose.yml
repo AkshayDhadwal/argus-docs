@@ -1,0 +1,63 @@
+# Local demo of Argus for recording the docs videos (no real customer or host data).
+# ./demo.sh up | down | reset    -> UI at http://localhost:18080
+name: argus-demo
+services:
+  postgres:
+    image: postgres:17
+    environment: { POSTGRES_PASSWORD: demo-only-not-secret }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 30 }
+    volumes: [pgdata:/var/lib/postgresql/data]
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.154.0
+    command: [-storageDataPath=/storage, -retentionPeriod=30d, -opentelemetry.promoteAllResourceAttributes=false,
+      "-opentelemetry.promoteResourceAttributes=tenant_id,obs.agent.id,host.id,host.name,host.arch,os.type,os.description,service.name,service.namespace,service.version,deployment.environment.name,container.id,container.name"]
+    volumes: [vmdata:/storage]
+  victorialogs:
+    image: victoriametrics/victoria-logs:v1.53.0
+    command: [-storageDataPath=/vlogs, -retentionPeriod=7d, -delete.enable]
+    volumes: [vldata:/vlogs]
+  obs-server:
+    image: gcr.io/distroless/static-debian12
+    hostname: obs-server
+    entrypoint: ["/opt/obs/obs-server", "serve"]
+    environment:
+      OBS_DATABASE_URL: postgres://postgres:demo-only-not-secret@postgres:5432/postgres?sslmode=disable
+      OBS_ALLOW_SUPERUSER_DB: "true" # throwaway demo database
+      OBS_PKI_DIR: /pki
+      OBS_HTTP_ADDR: 0.0.0.0:17080
+      OBS_AGENT_ADDR: 0.0.0.0:17443
+      OBS_VM_URL: http://victoriametrics:8428
+      OBS_VL_URL: http://victorialogs:9428
+      # Production's addresses, so install commands in the videos match what customers see (demo hosts enroll directly).
+      OBS_PUBLIC_URL: https://onebyphantom.com
+      OBS_AGENT_PUBLIC_URL: https://agent.instagrowapp.com:17443
+      OBS_SIGNUP: open
+      OBS_SELF_SERVICE_MAX_SERVERS: "5"
+      OBS_TOTP_KEY_FILE: /pki/totp.key
+      OBS_AGENT_DIST_DIR: /opt/obs/dist
+      OBS_GOOGLE_OAUTH_FILE: /run/google-demo.json # shows the button; never clicked in the videos
+    volumes: [./bin/obs-server:/opt/obs/obs-server:ro, ./pki:/pki, ./dist:/opt/obs/dist:ro, ./google-demo.json:/run/google-demo.json:ro]
+    ports: ["127.0.0.1:18080:17080"]
+    depends_on: { postgres: { condition: service_healthy } }
+  web-1:
+    build: { context: host, args: { ROLE: web } }
+    hostname: web-1
+    environment: [OBS_ENROLL_TOKEN]
+    volumes: [./bin/obs-agent:/opt/obs/obs-agent:ro, ./bin/obs-collector:/opt/obs/obs-collector:ro, ./pki/root.crt:/pki/root.crt:ro, web1-id:/var/lib/obs-agent]
+    depends_on: [obs-server]
+    profiles: [hosts]
+  db-1:
+    build: { context: host, args: { ROLE: db } }
+    hostname: db-1
+    environment: [OBS_ENROLL_TOKEN]
+    volumes: [./bin/obs-agent:/opt/obs/obs-agent:ro, ./bin/obs-collector:/opt/obs/obs-collector:ro, ./pki/root.crt:/pki/root.crt:ro, db1-id:/var/lib/obs-agent]
+    depends_on: [obs-server]
+    profiles: [hosts]
+  app-1: # enrolled live during the add-a-server video, with the token from the page
+    build: { context: host, args: { ROLE: web } }
+    hostname: app-1
+    environment: [OBS_ENROLL_TOKEN]
+    volumes: [./bin/obs-agent:/opt/obs/obs-agent:ro, ./bin/obs-collector:/opt/obs/obs-collector:ro, ./pki/root.crt:/pki/root.crt:ro, app1-id:/var/lib/obs-agent]
+    depends_on: [obs-server]
+    profiles: [hosts]
+volumes: { app1-id: {}, pgdata: {}, vmdata: {}, vldata: {}, web1-id: {}, db1-id: {} }
