@@ -23,7 +23,6 @@ Owners and admins can change rules. Everyone else can view them.
 
 Read-only images and pseudo filesystems (for example snap mounts) are ignored by the disk rule.
 
-You may also see a built-in **Backup failed or stale** rule. It doesn't apply to your servers and never fires for them.
 
 ## Sensitivity presets
 

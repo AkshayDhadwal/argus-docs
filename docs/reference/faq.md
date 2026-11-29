@@ -71,10 +71,10 @@ It ranks the changes recorded on the server in the 2 hours before the incident b
 ## Account and team
 
 **Can I sign in with Google?**
-Yes: **Continue with Google** on the sign-in page. The Android app needs a password; set one with **Forgot your password?** See [Sign up](../getting-started/sign-up.md).
+Yes: **Continue with Google** on the sign-in page. The Android app needs a password; set a password on your [account page](../guides/account-and-workspace.md) (within 15 minutes of signing in with Google). See [Sign up](../getting-started/sign-up.md).
 
 **How do I invite a teammate?**
-In **Admin → Users**. New people get a one-time setup link to send them. See [Team and roles](../guides/team-and-roles.md).
+In **Admin → Users**. New people get a one-time setup link by email. See [Team and roles](../guides/team-and-roles.md).
 
 **I belong to two workspaces. How do I switch?**
 There's no workspace switcher yet. You sign in to one of them. Use a separate account for each workspace if you need both.

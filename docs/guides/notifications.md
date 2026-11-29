@@ -56,7 +56,7 @@ The Argus Android app is an on-call companion. It gets a push for the same incid
 1. Open the app. It connects to Argus cloud by default.
 2. Enter your work email and password. If two-factor sign-in is on, enter the code from your authenticator app (or a recovery code).
 
-The app signs in with a password. If you signed up with Google, set a password first with **Forgot your password?** on the sign-in page.
+The app signs in with a password. If you signed up with Google, first set a password on your [account page](account-and-workspace.md) (within 15 minutes of signing in with Google).
 
 Your phone becomes a registered device. Signing in on the app also completes the **Get alerted** step of the Getting started checklist.
 
@@ -73,7 +73,7 @@ A push only wakes the app. It carries the incident ID and severity, never incide
 
 ### Stop push to a phone
 
-Sign out in the app. This unregisters the device. When an admin removes you from a workspace, your phones stop receiving pages for it.
+Sign out in the app. This unregisters the device. Lost the phone? An owner or admin can revoke it in **Admin → Phones**. When an admin removes you from a workspace, your phones stop receiving pages for it.
 
 ## Checklist: make sure you'll hear about incidents
 

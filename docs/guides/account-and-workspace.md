@@ -69,7 +69,7 @@ Database records are deleted immediately, and metrics and logs within minutes. C
     Deleting the workspace disconnects the agents, but the agent software stays installed on your servers. Uninstall it from each one: see [Uninstall the agent](../agent/uninstall.md).
 
 !!! note
-    Account deletion needs your password. If you signed up with Google and never set one, set a password first with **Forgot your password?** on the sign-in page.
+    Account deletion needs your password. If you signed up with Google and never set one, first set a password in the **Password** section of this page (within 15 minutes of signing in with Google).
 
 ## Sessions
 

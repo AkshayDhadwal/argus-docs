@@ -74,7 +74,7 @@ Resetting signs out your other browser sessions. It also confirms your email add
 
 If two-factor sign-in is on, you still need a code from your app after a reset.
 
-Signed up with Google and want a password too (for example for the Android app)? Use **Forgot your password?** to set one.
+Signed up with Google and want a password too (for example for the Android app)? Set a password on your [account page](../guides/account-and-workspace.md) (within 15 minutes of signing in with Google).
 
 ## Turn on two-factor sign-in
 
@@ -104,7 +104,7 @@ On the account page you can:
 
 ## Joining an existing workspace
 
-If a teammate invited you, they send you a one-time setup link. Open it and set a password. The link works for 24 hours. See [Team and roles](../guides/team-and-roles.md).
+If a teammate invited you, Argus emails you a one-time setup link. Open it and set a password. The link works for 24 hours. See [Team and roles](../guides/team-and-roles.md).
 
 ## Next step
 

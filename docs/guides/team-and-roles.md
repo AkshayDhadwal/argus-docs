@@ -37,8 +37,8 @@ Owners and admins:
 
 What happens next depends on the address:
 
-- **New to Argus:** Argus shows a **one-time setup link**, valid for 24 hours and shown only once. Send it to the person yourself. They open it, set a password of at least 12 characters, and land in your workspace. Argus doesn't email the link for you.
-- **Already has a confirmed Argus account:** they're added to your workspace at once.
+- **New to Argus:** Argus emails them a **one-time setup link**, valid for 24 hours. They open it, set a password of at least 12 characters, and land in your workspace. You also see the link once, in case the email doesn't arrive.
+- **Already has a confirmed Argus account:** they're added to your workspace at once, and get an email saying so.
 - **Has an Argus account that isn't confirmed yet:** Argus refuses. Ask them to confirm their email (or use **Forgot your password?** on the sign-in page), then invite them again.
 
 The new member appears in the Users list with **(invited)** until they set a password.
@@ -58,7 +58,7 @@ In **Admin → Users**, click **remove**. Their sessions end and their phones st
 
 The **Email alerts** column in **Admin → Users** shows who gets incident emails. Owners and admins can tick or untick it for anyone. Each person can also change it on their own account page. See [Notifications](notifications.md).
 
-The **Phones** column shows how many devices each person has signed in on the Android app.
+The **Phones** column shows how many devices each person has signed in on the Android app. The **Phones** section below the users lists each one; click **revoke** for a lost phone: it is signed out at once and gets no more pages.
 
 ## Audit log
 
