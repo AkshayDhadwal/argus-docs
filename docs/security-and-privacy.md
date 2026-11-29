@@ -20,7 +20,7 @@ The legal versions are the [Privacy Policy](https://onebyphantom.com/privacy) an
 - **Config files are fingerprinted, never read into Argus.** For watched files, Argus records a hash, size, owner and modification time, never the contents.
 - **Database passwords stay on the server.** Monitoring logins live in `/etc/obs-agent/credentials/` on the server and never travel to Argus.
 - **Signed updates.** The agent only updates when an admin chooses a version, and only to a release signed by Argus. A release that doesn't stay healthy is rolled back. See [Agent updates](agent/updates.md).
-- **AI proposes, people approve.** The optional AI audit can only propose changes to what the agent collects. An owner or admin approves every change, and Argus checks every suggestion before it reaches your agent. See [Monitoring setup and AI audit](guides/monitoring-setup-and-ai.md).
+- **AI proposes, people approve.** The AI audit (on by default; an owner can turn it off) can only propose changes to what the agent collects. An owner or admin approves every change, and Argus checks every suggestion before it reaches your agent. See [Monitoring setup and AI audit](guides/monitoring-setup-and-ai.md).
 
 ## Your account
 

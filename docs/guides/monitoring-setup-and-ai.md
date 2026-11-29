@@ -86,7 +86,7 @@ Configuration entries that wait for a task are stored and shown as **waits for:*
 
 ## AI audit
 
-The AI audit reads the facts the agent reported about a server and proposes a monitoring configuration and setup tasks. It's optional and off by default.
+The AI audit reads the facts the agent reported about a server and proposes a monitoring configuration and setup tasks. It's on by default in every workspace; an owner can turn it off. It only runs when an owner or admin clicks **Run AI audit**.
 
 ### What the AI can and can't do
 
@@ -101,12 +101,12 @@ When the audit is on, facts about the workspace's servers are sent to the AI mod
 
 Argus does not use your telemetry to train AI models.
 
-### Turn it on
+### Turn it off (or back on)
 
 1. An **owner** opens **Admin → AI server audit**.
-2. Tick **Use the AI audit in this workspace**.
+2. Untick (or tick) **Use the AI audit in this workspace**.
 
-Admins see whether it's on but can't change it. If the panel says it isn't configured on this server, the AI audit isn't available.
+When it's off, nothing about your servers is sent to the AI model provider. Admins see whether it's on but can't change it. If the panel says it isn't configured on this server, the AI audit isn't available.
 
 ### Run an audit
 
