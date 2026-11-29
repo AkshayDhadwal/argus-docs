@@ -21,7 +21,9 @@ Tick what you want and click **Save preferences**.
 
 Enter your current password and a new one of at least 12 characters, then click **Change password**. Your other browsers are signed out.
 
-Forgot your current password, or signed up with Google and never had one? Use **Reset it by email**. See [Reset your password](../getting-started/sign-up.md#reset-your-password).
+Signed up with Google and never had a password? The section shows **Set password** instead, with no current password needed. For safety this works only within 15 minutes of signing in with Google; sign out and in again if it says so.
+
+Forgot your current password? Use **Reset it by email**. See [Reset your password](../getting-started/sign-up.md#reset-your-password).
 
 ## Two-factor sign-in
 
