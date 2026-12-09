@@ -76,3 +76,26 @@ sudo nginx -t && sudo systemctl reload nginx
 ## Reinstalling later
 
 Create a new install command in **Add a server** and run it. The server joins with a new identity.
+
+## Kubernetes
+
+Remove a cluster in this order, so nothing raises a false alarm and no new node can join while you tear down.
+
+1. **In Argus.** In **Admin**, revoke the cluster's enrollment token (it is reusable, so it would otherwise let any new node enroll). Then open each node under **Servers** and click **Stop monitoring**: its certificate is revoked at once and its open incidents close. If you remove the agent first, every node goes quiet and the Host silent alert fires.
+2. **In the cluster.** Installed with Helm:
+
+    ```
+    helm uninstall argus-agent -n argus
+    kubectl delete namespace argus      # Helm leaves the namespace it created
+    ```
+
+    Installed with kubectl, delete what the manifest created. It includes a `ClusterRole` and a `ClusterRoleBinding` named `argus-agent`, which deleting only the namespace does **not** remove:
+
+    ```
+    kubectl delete -f "https://app.onebyphantom.com/downloads/kubernetes/argus-agent.yaml?cluster=prod-eu"
+    kubectl get clusterrole,clusterrolebinding argus-agent    # should say: not found
+    ```
+
+    If you already deleted just the namespace: `kubectl delete clusterrole,clusterrolebinding argus-agent`.
+3. **On each node.** The agent keeps its certificate and a copy of the agent bundle in `/var/lib/argus-agent`. Nothing else is installed on the node. Delete the folder if you want it gone (`sudo rm -rf /var/lib/argus-agent`); the certificate is already revoked.
+4. **In Argus, two minutes later.** **Remove** each stopped node from the fleet. Its change history stays.
