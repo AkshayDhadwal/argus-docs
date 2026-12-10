@@ -35,6 +35,8 @@ theme:
 
 extra_css:
   - stylesheets/argus.css
+extra_javascript:
+  - javascripts/a11y.js
 
 extra:
   generator: false
