@@ -21,7 +21,7 @@ Go to [onebyphantom.com/signup](https://onebyphantom.com/signup). There is no ca
 
     Google has already confirmed your address, so there is no confirmation email to click.
 
-Argus creates a **workspace** for you and signs you in. You land on [Add a server](add-a-server.md).
+Argus creates a **workspace** for you and signs you in. You land on the setup page of the product you signed up from: [Add a server](add-a-server.md), add a cluster, or add an application. If you signed up from the main site you land on Home, which offers all three.
 
 The workspace name comes from your email address. For `priya@acme.com` it's "Acme". For a personal address such as `priya@gmail.com` it's "Priya's workspace". The owner can rename it later on the account page.
 

@@ -1,6 +1,6 @@
 # Your first hour
 
-What appears after you connect a server, when it appears, and where to find it.
+What appears after you connect a server, a cluster or an application, when it appears, and where to find it.
 
 <figure class="argus-video"><video controls preload="none" poster="../../videos/tour-dashboard.jpg" src="../../videos/tour-dashboard.mp4"></video><figcaption>A tour of the fleet ledger, a server page and logs</figcaption></figure>
 
@@ -18,19 +18,23 @@ What appears after you connect a server, when it appears, and where to find it.
 
 Default alert rules are on from the start. Nothing else needs to be set up.
 
-## The Getting started checklist
+## The Home page and the Getting started checklist
 
-The **Fleet** page shows a checklist until you finish or hide it:
+**Home** (the app's front page) shows one card each for **Servers**, **Kubernetes** and **Applications**: counts, what needs attention, and an **Advanced view** link that opens that product's own dashboard in a new tab. A new workspace's cards offer **Add a server**, **Add a cluster** and **Add an application**.
+
+Until you finish or hide it, Home also shows a **Getting started** checklist:
 
 1. Create your account.
-2. **Connect your first server.**
-3. **See what changed**: install or restart something on the server to see a change pin appear.
+2. **Connect your first server, cluster or application.** The step offers **Add a server**, **Add a cluster** and **Add an application**.
+3. **See what changed**: install or restart something on a server to see a change pin appear.
 4. **Get alerted when something breaks**: confirm your email address, or sign in on the Argus Android app.
 5. **Invite a teammate** (optional).
 
+If you signed up from the Servers, Kubernetes or Applications site, you start on that product's setup page and its dashboard instead of Home.
+
 ## The Fleet page
 
-**Fleet** is the home page. It shows every server over the last 1 h, 6 h, 24 h or 7 days.
+**Fleet** is the advanced Servers view (Home is the front page). It shows every server over the last 1 h, 6 h, 24 h or 7 days.
 
 - **Counters** at the top: servers, healthy, with alerts, not reporting, open incidents, and changes in the time range.
 - **What changed and what broke**: one strip of health per server, coloured healthy, warning, critical or not reporting. Every change made on the server is a pin above its strip. When a strip turns red, the pin just before it is usually the reason.
