@@ -11,7 +11,7 @@ Find a server, read its page, and stop monitoring or remove it when you're done.
 | Status | **healthy**, **alerting** (alerts firing), **incident** (an open incident), **offline** (nothing for 5 minutes), or **not monitored** (monitoring was stopped). |
 | Server | Host name and operating system. |
 | Label | The label the server joined with. Click it to filter. |
-| CPU, Memory, Disk | Current use. Amber from 75%, red from 90%. Disk is the fullest filesystem. |
+| CPU, Memory, Disk | Current use. Amber from 75%, red from 90%. **CPU is an average over the last 5 minutes across all cores**, with the last minute alone and the time of the newest CPU sample underneath, so a short burst shows lower here than in `top`. Memory is the latest sample. Disk is the fullest filesystem. |
 | Incidents | Open incidents, and how many alerts are firing. |
 | Changes 24 h | Changes recorded in the last 24 hours. |
 | Last data | When the server last reported. |
@@ -39,7 +39,7 @@ Short-range warnings from the server's own trend over the last 3 days:
 - **Unusual now**: a value that is unusual for this time of day or week.
 - **May hang or kill processes within the hour**: signs of memory or IO pressure that often come before a hang.
 
-Each forecast shows its confidence, the evidence, and what to do. Forecasts need at least 12 hours of history and a clear rising trend. Spikes alone don't count. "Unusual" needs 2 days of history (2 weeks for weekly patterns). A forecast is not a guarantee.
+On a new server the panel says **Insufficient history** and shows the first-data time and when each analysis becomes available. It only says nothing is unusual once there is enough history. Each forecast shows its confidence, the evidence, and what to do. Forecasts need at least 12 hours of history and a clear rising trend. Spikes alone don't count. "Unusual" needs 2 days of history (2 weeks for weekly patterns). A forecast is not a guarantee.
 
 Forecasts also appear as **Predicted risks** on the Fleet page. **Admin → Prediction accuracy** shows how often past forecasts came true.
 

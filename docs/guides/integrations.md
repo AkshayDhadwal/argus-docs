@@ -16,6 +16,10 @@ Detected services appear under **Installed services** on each server page. See [
 
 Some services need a one-time setup before Argus can read their metrics, for example a read-only database login or a local status page. On Linux, the agent's helper does common cases for you (see [How the agent works](../agent/how-it-works.md#the-helper-linux)). For the rest, Argus shows the steps. See [Monitoring setup and AI audit](monitoring-setup-and-ai.md).
 
+## What is detected in your workspace
+
+The top of the **Integrations** page lists the services the agents found in your workspace, per server: **Collecting**, **Needs setup**, **Basic monitoring only**, **Unavailable**, or **Stale** (a server has not reported for 15 minutes). Each shows what is collected, the last sample time and, where setup is needed, the agent's fix steps. The full list of what Argus supports is collapsed below it.
+
 ## Supported services
 
 The full, current list is on the **Integrations** page in Argus, with what works on Linux, Windows and macOS. Highlights on Linux:

@@ -73,6 +73,7 @@ nav:
       - Sign up and sign in: getting-started/sign-up.md
       - Add a server: getting-started/add-a-server.md
       - Your first hour: getting-started/first-hour.md
+      - Finding your way around: getting-started/finding-your-way.md
   - Guides:
       - Servers: guides/servers.md
       - Logs: guides/logs.md

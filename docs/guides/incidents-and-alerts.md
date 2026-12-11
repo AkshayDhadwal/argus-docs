@@ -21,7 +21,7 @@ An incident **resolves by itself** when none of its alerts is still firing.
 
 ## The Incidents page
 
-**Incidents** lists incidents, open ones first. Switch between **Open**, **All** and **Resolved**. Each row shows severity, status, title, server, when it opened and how many alerts it contains. "pages snoozed" means someone snoozed re-alerts.
+**Incidents** lists incidents, open ones first. Switch between **Open**, **All** and **Resolved**. Each row shows severity, status, title, server, when it opened and how many alerts it contains. The **Resource** column says whether the incident is on a server, a cluster or an application (a deleted one says so). When an incident groups several kinds of alert, each kind is listed under its title, worst first, so a disk alert grouped under a service restart is visible without opening it. "pages snoozed" means someone snoozed re-alerts.
 
 If you don't get incident emails, the page reminds you and links to your settings.
 
@@ -61,6 +61,10 @@ Depending on the incident you may also see:
 ### Security incidents
 
 A high-severity [security finding](security.md) opens a critical incident. It shows **What was seen** (the log lines). Check the server, then resolve it. Argus reopens it if the same thing happens again.
+
+## Grouped alerts and splitting
+
+Alerts on the same resource within 15 minutes of each other are grouped into one incident. A later, worse alert raises the incident's severity and notifies again. If a grouped alert has nothing to do with the others, use **Split into its own incident** next to it (owners, admins and responders; not on a resolved incident, and not for the last alert). It becomes a new incident with its own title and severity, and both timelines record the split.
 
 ## Acknowledge, snooze and resolve
 
