@@ -13,6 +13,7 @@ Argus is at [onebyphantom.com](https://onebyphantom.com). It is free during the 
 | **Servers** (Linux and Windows) | [Add a server](getting-started/add-a-server.md) |
 | **Kubernetes clusters** | [Install the agent on a cluster](https://kube.onebyphantom.com/install/) |
 | **Applications** | Setup guides for [Node.js](https://apm.onebyphantom.com/node/), [Python](https://apm.onebyphantom.com/python/), [.NET](https://apm.onebyphantom.com/dotnet/), [PHP](https://apm.onebyphantom.com/php/), [Java](https://apm.onebyphantom.com/java/) and [Go](https://apm.onebyphantom.com/go/) |
+| **Websites** | See how your site performs for visitors: page views, Core Web Vitals, JavaScript errors and API calls. See [Websites](guides/websites.md) |
 
 One account and one workspace cover all three.
 
@@ -30,7 +31,7 @@ One account and one workspace cover all three.
 
 | Area | What you get |
 |---|---|
-| Home | One card each for Servers, Kubernetes and Applications, with what needs attention and a link to each product dashboard. |
+| Home | One card each for Servers, Kubernetes, Applications and Websites, with what needs attention and a link to each product dashboard. |
 | Fleet and servers | One health strip per server over time, with every change pinned above it. Charts for CPU, memory, load and network. |
 | Changes | Package installs and upgrades, service starts and stops, watched config files, reboots, and deploys you report from CI. |
 | Logs | Every server's logs in one search. |

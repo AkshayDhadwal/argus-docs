@@ -83,6 +83,7 @@ nav:
       - Deploy markers: guides/deploys.md
       - Capacity and forecasts: guides/capacity.md
       - Security findings: guides/security.md
+      - Websites: guides/websites.md
       - Integrations: guides/integrations.md
       - Monitoring setup and AI audit: guides/monitoring-setup-and-ai.md
       - Team and roles: guides/team-and-roles.md
