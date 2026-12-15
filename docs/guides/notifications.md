@@ -47,6 +47,39 @@ Separate from incident alerts, Argus can send a **weekly summary and setup tips*
 
 Owners and admins also get an email when the workspace reaches 80% and 100% of a daily data limit. See [Limits and retention](../reference/limits-and-retention.md).
 
+## Chat and on-call channels
+
+Owners and admins can send incidents to the places the team already works. Open **Admin**, then **Notifications**, then **Add a channel**.
+
+| Channel | What you paste | What Argus sends |
+|---|---|---|
+| Slack | An incoming webhook address (`hooks.slack.com`) | A message per incident event, with what changed before and a link |
+| Microsoft Teams | The address of a Workflows webhook | An adaptive card with an **Open incident** button |
+| Discord | A webhook address | A message; mentions are switched off |
+| Google Chat | A space webhook address | A message |
+| PagerDuty | An Events API v2 integration key | A trigger when an incident opens or gets worse, a resolve when it closes (one PagerDuty incident per Argus incident) |
+| Opsgenie | The region (us or eu) and an API integration key | An alert with priority P1 to P5, closed when the incident resolves |
+| Webhook | An `https` address and a signing secret | The incident as JSON, signed |
+
+Each channel has a name, a **severity floor** (every incident, warning and above, high and critical, or critical only) and an on/off switch. **Send test** posts a sample incident and tells you whether the service accepted it. The list under it shows the last deliveries, with the reason when one failed. A failed delivery is retried three more times.
+
+Addresses and keys are stored encrypted and are never shown again after you save them; to change one, remove the channel and add it again. Argus refuses addresses that are not on the service's own domain (for the chat services) and addresses on private or local networks (for webhooks), and it does not follow redirects. A workspace can have 20 channels.
+
+### Verify a webhook
+
+Every webhook request has three headers: `X-Argus-Timestamp` (seconds since 1970), `X-Argus-Event` (`opened`, `escalated`, `updated` or `resolved`) and `X-Argus-Signature`, which is `sha256=` followed by the hex HMAC-SHA256 of `<timestamp>.<raw body>` with your signing secret. Recompute it from the raw body, compare in constant time, and reject a timestamp older than a few minutes.
+
+```python
+import hmac, hashlib, time
+def valid(secret: bytes, timestamp: str, body: bytes, header: str) -> bool:
+    expected = "sha256=" + hmac.new(secret, timestamp.encode() + b"." + body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, header) and abs(time.time() - int(timestamp)) < 300
+```
+
+The body has `type`, `incident_id`, `tenant_id`, `title`, `severity`, `entity`, `evidence` (what changed before), `at` and `url`.
+
+Channels are for incidents only; a message that nobody reads does not wake anyone, so keep **Send** at **high and critical** for an on-call tool such as PagerDuty.
+
 ## Mobile push (Android)
 
 The Argus Android app is an on-call companion. It gets a push for the same incidents as email, and lets you act on them.
