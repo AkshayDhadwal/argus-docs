@@ -20,6 +20,8 @@ Install the Argus agent on a Linux or Windows server with one command, and confi
 
 No inbound ports need to be opened. If your firewall or cloud security group restricts outbound traffic, allow both destinations.
 
+The agent endpoint is `agent.onebyphantom.com` for installs made from 15 December 2026. Servers installed earlier keep reporting to `agent.instagrowapp.com`, which still works with the same certificate. If you allowlist by name, allow both for now; the old name will not be removed without notice.
+
 Supported systems are listed in [Supported platforms](../reference/supported-platforms.md).
 
 ## Step 1: Choose
