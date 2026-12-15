@@ -47,11 +47,12 @@ The installer also accepts Windows 10 and 11 (64-bit) and needs Windows PowerShe
 - Metrics: CPU, memory, disks, network, paging, processes.
 - Logs: the System and Application event logs.
 - Changes: installed programs, services (start, stop, restart, created, removed), reboots and Windows updates, watched config files.
+- Service state and the **Service stopped** alert (agent 0.12.3 or newer): IIS (W3SVC), SQL Server and SQL Server Agent (default and named instances), DNS Server, DHCP Server, Active Directory (NTDS), Remote Desktop and WinRM are listed under **Services** on the server page, running or stopped, and an alert opens when one that was running stops. To watch any other service, set `ARGUS_WATCH_SERVICES` for the agent: comma-separated service names, a trailing `*` matches a prefix (for example `Spooler,MyApp,Contoso*`).
 - Incidents, alerts, forecasts and capacity.
 
 Not yet on Windows:
 
-- Service-specific integrations (IIS, SQL Server and others are planned).
+- Service-specific metrics for IIS, SQL Server and others (only their state, and the alert when they stop, are covered; metrics are planned).
 - Security findings (they read Linux cron, sudo, SSH and account logs).
 - The helper.
 
