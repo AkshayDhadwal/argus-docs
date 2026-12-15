@@ -61,7 +61,13 @@ There is no macOS agent yet.
 
 ## Containers and Kubernetes
 
-On a host with no init system the installer puts the files in place and prints how to start the agent. There is no dedicated Kubernetes integration yet. Docker containers on a monitored Linux host are covered by the Docker integration.
+**Kubernetes.** Argus has a Kubernetes agent: a DaemonSet that puts one agent on every Linux node, installed with Helm or one `kubectl apply` from **Kubernetes** in the dashboard. It reports each node as a server and adds the cluster view: pods, workloads, Services, Ingresses, volumes, events and deploys, with problems ranked by what changed before them. Nodes running Windows, and Fargate or other virtual nodes, have no agent; the cluster page lists them as not covered.
+
+- Tested with Kubernetes 1.32 (kind) and k3s. The agent uses only the stable Kubernetes API (RBAC read access) and the kubelet's stats endpoint.
+- The pods need two public images (`curlimages/curl` and `gcr.io/distroless/static-debian12`, pinned by digest); behind a registry allow-list, mirror them and set `fetchImage` and `runtimeImage` in the Helm chart.
+- Pod Security: the `argus` namespace is labelled `privileged` (host network and read-only host paths).
+
+On a host with no init system the installer puts the files in place and prints how to start the agent. Docker containers on a monitored Linux host are covered by the Docker integration.
 
 ## Mobile
 
