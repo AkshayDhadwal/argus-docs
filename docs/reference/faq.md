@@ -14,7 +14,7 @@ Up to 5 per workspace during the preview. See [Limits and retention](limits-and-
 Linux (x86_64 and arm64) and Windows Server 2019 and newer. No macOS yet. See [Supported platforms](supported-platforms.md).
 
 **Is there a Kubernetes integration?**
-Not yet. You can monitor the Linux hosts, and Docker containers on them.
+Yes. A DaemonSet puts an agent on every Linux node and adds a cluster view of pods, workloads, events and deploys. See [Supported platforms](supported-platforms.md#containers-and-kubernetes).
 
 ## The agent
 
