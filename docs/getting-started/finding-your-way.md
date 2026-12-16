@@ -27,3 +27,9 @@ When incidents are open, Home lists the three worst with severity, title and res
 ## Going back
 
 On a detail page (an incident, a server, a cluster, an application) the first link at the top returns to the list as you left it, for example Incidents filtered to open. The Fleet and Servers tabs keep the time range, label and grouping. Other pages do not carry filters between them.
+
+## Searching, sorting and saved views
+
+Every list can be sorted: select a column header (again for descending, a third time to go back). Lists of six or more rows also have a search box and a **Columns** menu where you choose which columns to show and in what order.
+
+The **Views** menu saves what you set up under a name. A view is yours, or, if you are an owner or admin, shared with the workspace. Tick **open it by default** to make a view the one you land on for that list. Add `?view=<name>` to a page's address to open a particular saved view.
