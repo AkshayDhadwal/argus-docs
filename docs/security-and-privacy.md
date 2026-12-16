@@ -82,3 +82,15 @@ One cookie keeps you signed in. Your theme choice is stored in your browser. Tha
 ## Report a security issue
 
 Use the [support form](https://onebyphantom.com/support) with the topic **Report a security issue**. Good-faith reports are welcome. Researchers who act responsibly and don't access other people's data won't face action.
+
+## Keeping your telemetry in your own stores
+
+By default Argus stores your workspace's metrics, logs and traces. If your data may not leave your own account or region, a workspace owner can choose **Admin → Where your data is stored** and point the workspace at **VictoriaMetrics**, **VictoriaLogs** and optionally **VictoriaTraces** that you run.
+
+- The stores must be reachable over **https** from the internet and protected by a bearer token or a user name and password that your reverse proxy checks. Argus refuses private and internal addresses.
+- Argus tests reading and writing on every store with your credentials before saving anything, and keeps the credentials encrypted.
+- From then on the workspace's new telemetry is written to your stores and read back from them. Argus does not store it. You set region, encryption and retention on your own stores.
+- Argus still holds your accounts and sign-in, alert rules and incidents, the list of your servers, applications and clusters, recorded changes, the audit log and usage counts. The page lists this and shows how much telemetry Argus's own stores still hold for the workspace (data sent before you switched is not copied; there is a button to delete it).
+- Without a trace store of your own, application traces are off for that workspace.
+
+Writing directly to object storage (S3, Google Cloud Storage, Azure Blob) with lifecycle rules managed in Argus is not available.
