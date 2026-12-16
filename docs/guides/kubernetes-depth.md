@@ -32,3 +32,11 @@ The agent runs as a DaemonSet and reads the Kubernetes API, so it does not depen
 - **AKS and GKE**: standard node pools work the same way. **GKE Autopilot** restricts host access, so the node agent cannot run there; use a Standard cluster for full per-node metrics.
 
 Argus is tested end to end on local test clusters. The notes above about Fargate and Autopilot follow how those platforms restrict DaemonSets and host access; they have not all been run on the real services. Tell us what you find.
+
+## Mesh traffic (Istio and Linkerd)
+
+A cluster's **Mesh traffic** tab shows requests between services as the mesh sidecars see them, which pod status alone cannot: every pod can be ready while the service they make up is unreachable.
+
+The node agent (0.12.5 or later) reads the metrics port of each `istio-proxy` or `linkerd-proxy` sidecar on its node and keeps only counters: requests per destination service, caller and outcome, and latency. For each service the tab shows requests per second, how many failed (a 5xx answer, or no answer at all), p95 latency and the top callers. A service is **Failing** when at least 20 requests were made in the window and a fifth or more failed. For a failing service, the tab names the network policies in its namespace that select its pods and limit ingress, and says whether they deny everything.
+
+Failing services also appear in the cluster's verdict and in the **Kubernetes cluster problems** alert. Linkerd traffic is shown inbound per workload, without caller names. Argus does not read other meshes.
