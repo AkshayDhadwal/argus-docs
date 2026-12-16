@@ -69,3 +69,13 @@ The full history is part of the workspace export on your account page (owners an
 ## Belonging to several workspaces
 
 One Argus account can be a member of more than one workspace. Argus currently has no workspace switcher: when you sign in, you land in one of them. To work in a different workspace, use a separate account for it.
+
+## Custom roles
+
+The four built-in roles are viewer, responder, admin and owner. For anything in between, owners and admins open **Admin → Custom roles** and build a role on viewer or responder:
+
+- **What it can do:** acknowledge and snooze incidents, resolve incidents, declare and edit incidents, change alert rules, uptime checks, objectives, or on-call. A role holds exactly the permissions you tick.
+- **Parts of Argus it opens:** untick Servers, Kubernetes, Applications, Websites, Logs, Incidents or Manage to take that area away.
+- **Applications and environments:** list application names (`payments-*` matches a prefix) and environments (`production`) to limit a person to them. They then see only the Applications area, filtered to that list, and the home page opens it for them.
+
+Give someone a custom role from the **Role** menu on their row, or when you invite them. People, API keys, agents, devices, notification channels and the audit log stay with owners and admins whatever a custom role says. Deleting a role returns its people to the role it was built on.
