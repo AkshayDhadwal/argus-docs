@@ -85,6 +85,7 @@ nav:
       - Security findings: guides/security.md
       - Websites: guides/websites.md
       - Integrations: guides/integrations.md
+      - API and API keys: guides/api.md
       - Monitoring setup and AI audit: guides/monitoring-setup-and-ai.md
       - Team and roles: guides/team-and-roles.md
       - Account and workspace: guides/account-and-workspace.md
