@@ -86,6 +86,7 @@ nav:
       - Metric explorer and dashboards: guides/explore-and-dashboards.md
       - AI assistant: guides/ai-assistant.md
       - Service map and Kubernetes map: guides/maps.md
+      - Kubernetes depth: guides/kubernetes-depth.md
       - Websites: guides/websites.md
       - Integrations: guides/integrations.md
       - Ticketing: guides/ticketing.md
