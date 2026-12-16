@@ -84,6 +84,7 @@ nav:
       - Capacity and forecasts: guides/capacity.md
       - Security findings: guides/security.md
       - Metric explorer and dashboards: guides/explore-and-dashboards.md
+      - Service map and Kubernetes map: guides/maps.md
       - Websites: guides/websites.md
       - Integrations: guides/integrations.md
       - Ticketing: guides/ticketing.md
