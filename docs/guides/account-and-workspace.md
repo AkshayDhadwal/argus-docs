@@ -76,3 +76,9 @@ Database records are deleted immediately, and metrics and logs within minutes. C
 ## Sessions
 
 A browser session lasts up to 12 hours. **Sign out** (top right) ends it. Changing or resetting your password signs out your other browsers.
+
+## Getting help
+
+The **Help** menu in the top bar links to the documentation, the community and **Contact support**. Messages you send while signed in are listed under **Help → My requests** with their status (Waiting for us, Answered, Closed) and our replies; you can answer from the same page, and replies also reach you by email.
+
+You can attach up to three screenshots (PNG, JPEG, GIF or WebP, 2 MB each). Only you and the Argus team can open them. The form shows what will be sent with your message (your email, workspace, role, the Argus version and, if you came from a page, that page's path) and lets you leave the page out.
