@@ -85,6 +85,7 @@ nav:
       - Security findings: guides/security.md
       - Websites: guides/websites.md
       - Integrations: guides/integrations.md
+      - Ticketing: guides/ticketing.md
       - API and API keys: guides/api.md
       - On-call and maintenance windows: guides/on-call.md
       - Monitoring setup and AI audit: guides/monitoring-setup-and-ai.md
