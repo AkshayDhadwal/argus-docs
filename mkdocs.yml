@@ -94,6 +94,7 @@ nav:
       - On-call and maintenance windows: guides/on-call.md
       - Monitoring setup and AI audit: guides/monitoring-setup-and-ai.md
       - Team and roles: guides/team-and-roles.md
+      - Archive and retention: guides/archive-and-retention.md
       - Account and workspace: guides/account-and-workspace.md
   - Agent:
       - How it works: agent/how-it-works.md
