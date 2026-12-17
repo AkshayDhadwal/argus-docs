@@ -82,15 +82,19 @@ Argus compares this server with the other servers that share its label: packages
 
 This needs at least one other server with the same label. Give servers that do the same job the same label to use it.
 
-## PostgreSQL queries and locks
+## Database queries and locks
 
-On a server running PostgreSQL, the PostgreSQL service page has a **Queries** table: the statements that took the most time in the chosen range, with calls, total time, share of all time, mean and slowest time, rows, and how much was served from the cache. Below it, charts show sessions waiting for a lock, the longest lock wait, the longest idle-in-transaction session and queries running over five minutes.
+On a server running **PostgreSQL**, **MySQL** or **MariaDB**, the service page has a **Queries** table: the statements that took the most time in the chosen range, with calls, total time, share of all time, mean and slowest time and rows. PostgreSQL adds how much was served from the cache. MySQL and MariaDB add rows examined, scans that used no index, and temporary tables written to disk (highlighted when a statement examines far more rows than it returns). Charts below show sessions or transactions waiting for a lock, the longest lock wait, and queries running over five minutes (PostgreSQL also shows the longest idle-in-transaction session).
 
-The statistics come from the `pg_stat_statements` extension. If it is off, the page says so and shows the two steps: add `pg_stat_statements` to `shared_preload_libraries` in `postgresql.conf` and restart PostgreSQL, then run `CREATE EXTENSION pg_stat_statements;` in any database. Needs agent 0.12.6 or newer with its helper running.
+The table shows the 50 slowest statements and **Show all** lists every statement the agent reported (up to 200 per server).
 
-What is collected: the agent's helper reads the statistics over the local socket as the `postgres` system user, read only, with no password stored. Statements are shown the way PostgreSQL normalises them (values replaced by `$1`, `$2`). Only SELECT, INSERT, UPDATE, DELETE, MERGE and WITH statements are reported, with comments removed and any quoted value left in the text blanked; other statements (for example one that sets a password) are never sent. At most 25 statements per server are kept. Argus's own monitoring queries are left out.
+Built-in alerts (in the **Service saturation** rule) tell you when a PostgreSQL session waits over 60 seconds for a lock, sits idle in a transaction over 10 minutes, or two or more queries run over five minutes; and when a MySQL transaction waits over 30 seconds for a lock or two or more statements run over five minutes.
 
-Limits: figures are increases over the range, so a statement that first appears inside the range counts from its second sample. The "slowest" time is the slowest single call since PostgreSQL's statistics were last reset. MySQL and other databases are not covered yet.
+**Turning the statistics on.** If they are off the page says so and shows the steps. PostgreSQL: add `pg_stat_statements` to `shared_preload_libraries` in `postgresql.conf`, restart, then run `CREATE EXTENSION pg_stat_statements;` in any database. MySQL and MariaDB: `performance_schema=ON` under `[mysqld]`, then restart (on by default in MySQL, off by default in MariaDB). Needs agent 0.12.8 or newer with its helper running.
+
+**What is collected.** The agent's helper reads the statistics over the local socket (PostgreSQL as the `postgres` system user, MySQL and MariaDB as root), read only, with no password stored. Statements are shown the way the database normalises them (values replaced). Only SELECT, INSERT, UPDATE, DELETE, MERGE, REPLACE and WITH statements are reported, with comments removed and any quoted value left in the text blanked; other statements (for example one that sets a password) are never sent. Argus's own monitoring queries are left out.
+
+**Reading the numbers.** Figures are increases over the range, so a statement that first appears inside the range counts from its second sample. "Slowest" is the slowest single call since the database's statistics were last reset.
 
 ## Change a server's label
 
