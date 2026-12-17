@@ -76,6 +76,22 @@ The four built-in roles are viewer, responder, admin and owner. For anything in 
 
 - **What it can do:** acknowledge and snooze incidents, resolve incidents, declare and edit incidents, change alert rules, uptime checks, objectives, or on-call. A role holds exactly the permissions you tick.
 - **Parts of Argus it opens:** untick Servers, Kubernetes, Applications, Websites, Logs, Incidents or Manage to take that area away.
-- **Applications and environments:** list application names (`payments-*` matches a prefix) and environments (`production`) to limit a person to them. They then see only the Applications area, filtered to that list, and the home page opens it for them.
+- **Limit to some resources:** list application names (`payments-*` matches a prefix), environments (`production`), servers and Kubernetes clusters to limit a person to them. They then see only those, and the incidents that concern them (an incident is theirs when its main resource, or any alert in it, is on their list); they can acknowledge or resolve only those. Pages that sum up the whole workspace (fleet, capacity, security, deployments, the incident report, alerts, logs, websites, integrations, the metric explorer) stay closed to such a role, because they are not filtered per resource.
 
 Give someone a custom role from the **Role** menu on their row, or when you invite them. People, API keys, agents, devices, notification channels and the audit log stay with owners and admins whatever a custom role says. Deleting a role returns its people to the role it was built on.
+
+### Teams
+
+A team is a named list of applications, environments, servers and clusters, kept once under **Admin → Custom roles → Teams**. Tick a team in a role and the role gets its list; change the team and every role that uses it follows. A team that a role uses cannot be deleted.
+
+## Single sign-on
+
+Owners open **Admin → Single sign-on** to let people sign in through their own OpenID Connect identity provider (Okta, Microsoft Entra, Google Workspace, Keycloak, Amazon Cognito and others):
+
+1. **Prove your domain.** Add the domain of your people's work addresses and create the DNS TXT record shown (`_argus-verify.<domain>`). Argus checks it before the domain counts. A domain can belong to one workspace, and public mail domains (gmail.com and so on) cannot be added.
+2. **Connect the provider.** Register Argus there as a web application with the redirect address shown, then enter the issuer address, client id and client secret. Argus reads the provider's discovery document and refuses a provider that does not check out. The secret is stored encrypted and never shown again.
+3. **Map groups to roles.** Name the claim that carries groups (`groups` for most providers, `cognito:groups` for Amazon Cognito) and list which group gives which role: viewer, responder, admin or a custom role, never owner. The first listed group a person is in decides. People in no listed group are refused, or get a default role if you set one.
+
+People then choose **Sign in with SSO** on the sign-in page and type their work address. Their role follows their groups at every sign-in, so removing someone from a group ends their access at their next sign-in. Owners keep their role and can always use a password. **Require SSO** stops other members using a password or Google.
+
+An address outside a proved domain, an address the provider has not confirmed, and an address that already has an account in another workspace are refused. Not supported: SAML, and automatic provisioning or removal (SCIM).

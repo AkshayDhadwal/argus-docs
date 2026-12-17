@@ -92,6 +92,12 @@ Fires when a server metric stays above (or below) a value.
 
 Example: Load (5m) `>` `8` for `10m`.
 
+## How often would a rule have fired?
+
+The new-rule form and each rule's **Edit** panel have **How often would this have fired?**, with a choice of the last 1, 3, 7 or 14 days. Argus replays the rule against the metrics and logs it holds, using the same "held for" time and clear count as real alerts, and shows how many times it would have fired, for how long, where, and the episodes. Nothing is saved and nobody is notified. Rules that depend on state Argus keeps no history of (live availability, uptime checks, backups, objectives, the Kubernetes inventory) say so. The result is only as good as the data still held.
+
+For **slower than usual**, "usual" can be the previous 24 hours, this time yesterday, or this time a week ago, so a nightly batch or a weekly peak is not reported as a slowdown.
+
 ## Limits
 
 | Field | Allowed |
