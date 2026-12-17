@@ -82,6 +82,16 @@ Argus compares this server with the other servers that share its label: packages
 
 This needs at least one other server with the same label. Give servers that do the same job the same label to use it.
 
+## PostgreSQL queries and locks
+
+On a server running PostgreSQL, the PostgreSQL service page has a **Queries** table: the statements that took the most time in the chosen range, with calls, total time, share of all time, mean and slowest time, rows, and how much was served from the cache. Below it, charts show sessions waiting for a lock, the longest lock wait, the longest idle-in-transaction session and queries running over five minutes.
+
+The statistics come from the `pg_stat_statements` extension. If it is off, the page says so and shows the two steps: add `pg_stat_statements` to `shared_preload_libraries` in `postgresql.conf` and restart PostgreSQL, then run `CREATE EXTENSION pg_stat_statements;` in any database. Needs agent 0.12.6 or newer with its helper running.
+
+What is collected: the agent's helper reads the statistics over the local socket as the `postgres` system user, read only, with no password stored. Statements are shown the way PostgreSQL normalises them (values replaced by `$1`, `$2`). Only SELECT, INSERT, UPDATE, DELETE, MERGE and WITH statements are reported, with comments removed and any quoted value left in the text blanked; other statements (for example one that sets a password) are never sent. At most 25 statements per server are kept. Argus's own monitoring queries are left out.
+
+Limits: figures are increases over the range, so a statement that first appears inside the range counts from its second sample. The "slowest" time is the slowest single call since PostgreSQL's statistics were last reset. MySQL and other databases are not covered yet.
+
 ## Change a server's label
 
 In **Admin → Agents**, click **change** next to the label. A new name creates a new label. To rename a label everywhere, use **rename** under **Collection policy**.
