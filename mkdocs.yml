@@ -88,6 +88,7 @@ nav:
       - Service map and Kubernetes map: guides/maps.md
       - Kubernetes depth: guides/kubernetes-depth.md
       - Websites: guides/websites.md
+      - Uptime checks and journeys: guides/uptime-and-journeys.md
       - Integrations: guides/integrations.md
       - Ticketing: guides/ticketing.md
       - API and API keys: guides/api.md
