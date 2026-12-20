@@ -6,7 +6,7 @@ The built-in rules, the sensitivity presets, and how to edit rules or add your o
 
 Every workspace starts with a set of rules that are on by default. Rules apply to every server in the workspace and are checked every 30 seconds. When a rule matches, an alert fires and joins an [incident](incidents-and-alerts.md).
 
-Owners and admins can change rules. Everyone else can view them.
+Owners and admins can change rules, as can any member whose [custom role](team-and-roles.md) allows "Create and change alert rules". Everyone else can view them.
 
 ## Built-in rules
 
@@ -20,6 +20,12 @@ Owners and admins can change rules. Everyone else can view them.
 | Service stopped | service stopped | high | Any discovered service that was running stops, or its unit fails |
 | Web 5xx error rate | website errors | high | More than 5% 5xx responses, of at least 20 requests, within 5 minutes, held for 5 minutes |
 | Service saturation | service limits | warning | Built-in limits for PostgreSQL and MongoDB connections, Apache workers, RabbitMQ backlog and disk, Memcached and Redis evictions, and HAProxy 5xx, held for 5 minutes |
+| Kubernetes workload problems | Kubernetes pods and nodes | high | Crash loops, containers that cannot start, OOM kills, memory limits, pods not ready, NotReady nodes, node pressure and full nodes, held for 3 minutes |
+| Kubernetes cluster problems | Kubernetes cluster | high | A workload with fewer ready pods than wanted, a rollout that cannot finish, a volume claim that is not bound, or a Service with no ready endpoint, held for 5 minutes (a rollout in progress finishes within that time without paging anyone) |
+| Application errors and latency | application | high | An instrumented application: more than 5% 5xx or p95 over 2000 ms (of at least 20 requests in 5 minutes), a blocked event loop over 500 ms, or no data for 10 minutes; optionally an endpoint slower than usual, or a database or service it calls that is slow |
+| SLO error budget burning | SLO | high | A service level objective spends its error budget 14.4 times too fast over an hour, or 6 times too fast over six hours |
+| Uptime check failing | uptime | high | An [uptime check](uptime-and-journeys.md) is down for two runs in a row, or a certificate is about to expire |
+| Backup failed or stale | backup | high | A backup job reports a failure or has not reported in time (only where backup jobs report) |
 
 Read-only images and pseudo filesystems (for example snap mounts) are ignored by the disk rule.
 
@@ -50,7 +56,9 @@ Click **Use Aggressive**, **Use Normal** or **Use Relaxed**. A preset changes on
 
 ## Edit a rule
 
-Click **Edit** under a rule's name. You can change its name and severity, and the fields of its kind:
+The page shows **Your rules** first, then **Built-in rules**, and inside each group the rules that are firing come first. Above the lists, **New rule** opens the form, and a filter bar (search, kind, severity, state) appears once there are two or more rules.
+
+Click **Edit** under a rule's name; the form opens as a full-width row under it. You can change its name and severity, and the fields of its kind:
 
 | Kind | Fields |
 |---|---|
@@ -59,6 +67,8 @@ Click **Edit** under a rule's name. You can change its name and severity, and th
 | Server silent | **No data for** |
 | Restart loop | Restarts **at least** N times **Within** a window |
 | Website errors | **More than** % 5xx, **Of at least** N requests, **Within**, **Held for** |
+| Application | **More than** % 5xx, **Or p95 above**, endpoint p95, slower-than-usual factor and baseline, dependency p95, **Of at least** N requests, **Within**, **Held for**, optionally one service or endpoint |
+| Kubernetes | **Held for** |
 | Service limits | **Held for** |
 
 Durations use Go-style units: `30s`, `5m`, `1h`. The **Service stopped** rule has no settings.
@@ -81,6 +91,13 @@ Example: Text `Out of memory`, at least `1` line within `5m`.
 
 !!! note
     A log pattern rule matches the word or phrase as you typed it, including case. Log search is more forgiving (it ignores case). Test your pattern against real lines before relying on it.
+
+### Application latency or errors rules
+
+Fires for an application instrumented with an Argus SDK. Leave **Only the service** and **Only the endpoint** empty to cover everything.
+
+- **More than** a share of 5xx responses, **or** an endpoint's p95 above a number of milliseconds, **or** an endpoint slower than usual by a factor (the baseline is the previous 24 hours or this time yesterday), **or** a database or service it calls with p95 above a number of milliseconds. Set a value to 0 to switch that part off.
+- **Of at least** N requests **within** a window, so a handful of requests cannot trip it.
 
 ### Metric threshold rules
 
