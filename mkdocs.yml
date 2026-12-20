@@ -1,9 +1,6 @@
 site_name: Argus Docs
 site_url: https://docs.onebyphantom.com/
 site_description: Connect your servers to Argus, see every change next to their health, and get alerted when something goes wrong.
-repo_url: https://github.com/AkshayDhadwal/argus-docs
-repo_name: argus-docs
-edit_uri: edit/main/docs/
 copyright: Argus · <a href="https://onebyphantom.com/">onebyphantom.com</a> · <a href="https://status.onebyphantom.com/">Status</a>
 
 theme:
