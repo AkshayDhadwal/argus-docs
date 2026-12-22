@@ -44,6 +44,12 @@ extra:
     - icon: material/list-status
       link: https://status.onebyphantom.com/
       name: Status
+    - icon: material/forum
+      link: https://discuss.onebyphantom.com/
+      name: Community
+    - icon: material/lifebuoy
+      link: https://onebyphantom.com/support
+      name: Support
 
 markdown_extensions:
   - admonition
