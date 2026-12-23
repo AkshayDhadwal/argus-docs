@@ -1,6 +1,6 @@
 # Notifications
 
-How Argus tells you about incidents: email, and push to the Argus Android app.
+How Argus tells you about incidents: email, push to the Argus Android app, and chat and paging tools such as Slack, Microsoft Teams, PagerDuty and Opsgenie.
 
 ## What triggers a notification
 
@@ -14,6 +14,44 @@ How Argus tells you about incidents: email, and push to the Argus Android app.
 Acknowledging, snoozing or resolving an incident stops the "still open" reminders. See [Incidents and alerts](incidents-and-alerts.md#acknowledge-snooze-and-resolve).
 
 Every member of the workspace who has turned on a channel gets the notification. There is no per-person schedule or routing yet.
+
+## Chat and paging channels
+
+Owners and admins add destinations under **Admin → Notifications**. Each one gets the incidents at or above the severity you choose.
+
+| Destination | How you connect it |
+|---|---|
+| **Slack** | Click **Add to Slack** and approve. Buttons, threads and `@Argus` chat. See [Slack](slack.md). |
+| **Slack (incoming webhook)** | Paste a webhook address from Slack. Plain messages only. |
+| **Microsoft Teams** | The address of a Workflows webhook. |
+| **Discord** | A channel webhook address. |
+| **Google Chat** | A space webhook address. |
+| **PagerDuty** | The integration (routing) key of an Events API v2 integration. Incidents trigger and resolve one alert each. |
+| **Opsgenie** | The region and an API integration key. Incidents create and close one alert each. |
+| **Webhook (signed)** | Your own endpoint. Each request carries an `X-Argus-Signature` you verify. See [API](api.md#outgoing-webhooks). |
+
+Addresses and keys are stored encrypted and are never shown again. **Send test** on a channel sends a sample incident and tells you straight away whether the other side accepted it.
+
+### Which incidents a channel gets
+
+- **Send** sets the lowest severity: every incident, warning and above, high and critical, or critical only.
+- **Only mentioning** takes up to ten words, such as `prod` or `checkout`. The channel then only gets incidents whose server or title contains one of them. Empty means all.
+- Switch a channel **off** to stop it without deleting it.
+
+Rules cannot yet send to a particular channel. Use the severity and the words to route.
+
+### When a message cannot be delivered
+
+Messages to these channels go through a queue stored in the database, so a restart or an outage on the other side does not lose them.
+
+- Argus tries again for about nine hours, waiting longer each time (30 seconds, 2 minutes, 10 minutes, 30 minutes, 2 hours, 6 hours). If the other side says when to come back (HTTP 429 or 503 with `Retry-After`), Argus waits that long.
+- A refusal that retrying cannot fix, such as an address that no longer exists or a wrong key (HTTP 400 to 404), stops at once.
+- A message that never got through stays in **Deliveries** as failed, with the error and a **Resend** button.
+- After 10 messages in a row fail, Argus switches the channel off, says why on the page, and emails the owners and admins. Switch it on again after fixing the cause.
+- A channel that is off, or removed, does not receive what was queued earlier.
+- If a lot of incidents open at once (a bad deploy hitting many servers), a chat channel gets the first five in a minute one by one and the rest as one summary message. PagerDuty, Opsgenie and webhooks get every incident.
+
+**Deliveries** lists every message with its channel, incident and result, can be filtered, and exports to CSV.
 
 ## Email
 

@@ -57,7 +57,7 @@ Switch the sensitivity to **Relaxed** on the Alert rules page, raise individual 
 Confirm your email address and tick **Incident alerts** on your account page. Check spam. See [Notifications](../guides/notifications.md).
 
 **Can I send alerts to Slack, PagerDuty or a webhook?**
-Not from the workspace settings today. Argus notifies by email and through the Android app.
+Yes. Under **Admin → Notifications**, connect Slack (with buttons and `@Argus` chat), Microsoft Teams, Discord, Google Chat, PagerDuty, Opsgenie or your own signed webhook, and choose the lowest severity each one gets. See [Slack](../guides/slack.md) and [Notifications](../guides/notifications.md#chat-and-paging-channels).
 
 **Can I get alerts on my phone?**
 Yes, with the Argus Android app. See [Notifications](../guides/notifications.md#mobile-push-android).
