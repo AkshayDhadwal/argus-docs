@@ -33,6 +33,16 @@ The agent runs as a DaemonSet and reads the Kubernetes API, so it does not depen
 
 Argus is tested end to end on local test clusters. The notes above about Fargate and Autopilot follow how those platforms restrict DaemonSets and host access; they have not all been run on the real services. Tell us what you find.
 
+## How fresh the cluster pages are
+
+Every cluster page says how old its data is. Each node's agent reports pods and usage every 30 seconds. The agent that reads the whole cluster (the cluster reader) looks at workloads, events and nodes in the same way:
+
+- **Rollouts, scaling and restarts** are noticed within 10 seconds. The reader also checks Deployments, StatefulSets, DaemonSets and Warning events every 10 seconds, so a new image or a failing pod shows under **Changes** within seconds of Kubernetes recording it (agent 0.12.10 or later; before that, 30 seconds).
+- **Node readiness** comes from the Kubernetes API, not from the node's own agent. A node that Kubernetes marks NotReady counts as NotReady within about a minute, and a node that has been deleted from the cluster drops out of the node list once its agent has been quiet for 90 seconds, without waiting for the five-minute "not reporting" limit. This needs the cluster reader to be running; if it is not, Argus falls back to the node's own agent.
+- **Volumes, services, ingresses and the rest of the inventory** refresh every 30 seconds.
+
+Kubernetes itself takes time to notice a dead node (40 seconds or more) and to schedule a new pod, and Argus can only show what the API has recorded.
+
 ## Mesh traffic (Istio and Linkerd)
 
 A cluster's **Mesh traffic** tab shows requests between services as the mesh sidecars see them, which pod status alone cannot: every pod can be ready while the service they make up is unreachable.
