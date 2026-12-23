@@ -65,8 +65,11 @@ A rule has:
 - **Mention**: `@here`, `@channel`, chosen people, or **whoever is on call**. On call means the people the incident's escalation policy pages first, and only those who have linked their Slack account. If nobody has, nothing is mentioned.
 - **Only when the incident** opened, got more severe, has a new problem, is still open (a reminder), or is resolved. Nothing ticked means every event.
 - **Stop after this rule**, to keep later rules from also sending.
-- **Fallback**: a rule with no conditions that sends only when no other rule matched, so an incident is never lost.
+- **Fallback**: a rule with no conditions that sends only when no other rule matched.
+- **Send nowhere**: incidents the rule matches are deliberately not posted to Slack (development noise, say). Later rules are not tried for them.
 - **Message look** for this rule (see below).
+
+**A gap in the rules never loses an incident.** If routing is on and no rule matches an incident (or there are no rules at all), each Slack channel's own severity setting decides, exactly as before you turned routing on. Only a rule that says **Send nowhere** drops an incident.
 
 Rules are tried from the top. Every rule that matches sends, and a channel that several rules point at gets one message with their mentions combined. Move rules with the arrows. Example:
 
@@ -139,6 +142,8 @@ It is the same assistant as **Ask** in the dashboard (see [AI assistant](ai-assi
 **You must have linked your account first** (see above). The answer is built from what your Argus account may read, and the question counts against your hourly limit and the workspace's daily allowance, the same as in the dashboard. It is not available to a member whose role is limited to some applications or environments, because the assistant reads the whole workspace. An owner turns the assistant on for the workspace in **Admin → AI**; until then, Argus says it is off.
 
 **Who sees the answer.** In a channel that Argus already posts incidents to, and in a direct message, the answer is posted in the thread, so the team sees it. Everywhere else, only you see it: Slack shows it to you alone, and it disappears when you reload. This keeps data you may read in Argus from landing in a channel whose members may not.
+
+If your Slack workspace already has something named `@argus`, Slack calls Argus's handle `@argus2` (you may see that on the permissions screen). Choose it from Slack's suggestions when you mention it; its name on messages is still Argus. You can give the app its own picture under **Basic Information → Display Information** in the Slack app settings.
 
 Argus reads only the messages that mention it and the ones sent to it directly. It does not read other messages in your channels.
 
