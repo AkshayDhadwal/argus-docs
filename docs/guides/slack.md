@@ -95,17 +95,24 @@ A routing rule can have its own look; otherwise the workspace's look applies. Li
 
 The first message of an incident always shows where it stands now. When someone acknowledges it, takes it, snoozes it or resolves it, in Slack, in Argus or in the app, the message is edited to say who, within about 15 seconds. It is only edited when what it shows has changed.
 
-## The buttons
+## Manage the incident from its message
 
-Each open incident has three buttons:
+Each open incident's message has two rows of controls. They run the same code as the dashboard, as **your own Argus account and role**, and are recorded on the incident's timeline and in the audit log with "via Slack".
 
-| Button | What it does |
-|---|---|
-| **Acknowledge** | Marks the incident acknowledged and stops the "still open" reminders. The message then shows who acknowledged it. |
-| **Snooze 1 h** | Acknowledges it and silences escalation messages for an hour. |
-| **Resolve** | Resolves it, after a confirmation. If your workspace requires fields before an incident is resolved, Argus tells you to fill them in on the incident page. |
+| Control | What it does | Needs |
+|---|---|---|
+| **Acknowledge** | Marks the incident acknowledged and stops the "still open" reminders. | acknowledge |
+| **Assign to me** | You take the incident. | edit incidents |
+| **Escalate** | Raises the severity one level and pages the people your escalation policy names for the new severity. | edit incidents |
+| **Resolve** | Resolves it, after a confirmation. If your workspace requires fields before an incident is resolved, Argus tells you to fill them in on the incident page. | resolve |
+| **Assign to…** | A people menu: anyone who has linked their Slack account and is an owner, admin or responder. Someone who has not linked is told how. | edit incidents |
+| **Snooze…** | 15 minutes, 1 hour, 4 hours or 24 hours. Acknowledges the incident and silences escalation messages for that time. | acknowledge |
+| **Severity…** | Critical, high, warning or info. | edit incidents |
+| **⋯ menu** | **Add a note** (a window; the note goes on the timeline and into the thread), **View details** (status, who has it, the most likely cause, the latest timeline events), **Ask Argus: why did this happen?** (the assistant's explanation, in the thread, also saved as the incident's summary), and **Create a ticket** (see [Ticketing](ticketing.md)). The last two appear when the assistant is on and a ticketing tool is connected. | see below |
 
-After a click, the message shows who did it and when. The action is recorded on the incident's timeline and in the audit log as that person, with "via Slack".
+The message always shows where the incident stands: open or acknowledged and by whom, who is handling it, a snooze, and any ticket. When someone changes it, in Slack, in Argus or in the app, the message is edited within about 15 seconds.
+
+A viewer, or a member whose role lacks the permission, is told so and nothing changes. A member whose [custom role](team-and-roles.md) is limited to some applications or environments uses Argus itself, not Slack.
 
 ### Link your Slack account first
 
@@ -156,6 +163,18 @@ Admin → Notifications → **Deliveries** lists every message and its result. A
 ### Reconnect needed
 
 If Slack stops accepting Argus's access, for example because someone removed the app or revoked it, the card turns red and says **Reconnect needed**. Owners and admins get an email. Click **Add to Slack** again to approve it. Messages that could not be sent wait in the queue until you do.
+
+## Argus's home tab
+
+Open **Argus** in your Slack sidebar, then its **Home** tab. It lists the open incidents assigned to you, then the other open ones, with links, or tells you how to link your account.
+
+## Holding back repeats
+
+A flapping alert opens the same incident again and again. In a routing rule, **Don't repeat the same problem in the same channel for** 5 minutes to 4 hours holds back a new incident with the same title on the same resource, and a repeated kind of update to one incident, for that long. A resolution is never held back.
+
+## Channel health
+
+Next to each Slack channel, Argus warns you when it cannot post there: a private channel Argus has not been invited to (type `/invite @Argus` in it), an archived channel, or one that was deleted.
 
 ## Disconnect Slack
 
