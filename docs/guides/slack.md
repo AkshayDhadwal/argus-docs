@@ -7,6 +7,7 @@ Connect your Slack workspace to Argus. Incidents are posted to the channels you 
 - **One message per incident** in each channel you choose, with its severity, the server or application it is on, and **What changed before**.
 - **Updates in the same thread.** A new problem, an escalation and the resolution are replies under the first message. Escalations and resolutions are also shown in the channel, and the first message is edited to show the incident as resolved.
 - **Buttons**: Acknowledge, Snooze 1 h and Resolve, which act as the person who clicks, with their Argus role.
+- **`@argus` chat.** Ask Argus why an incident happened, what changed, or what is wrong right now, in a channel or in a direct message.
 - **`/argus` commands** for the open incidents, without leaving Slack.
 - **Nothing to paste.** You approve Argus in Slack once. There is no webhook address to copy and no key to rotate.
 
@@ -60,6 +61,24 @@ A button only works for someone Argus knows. The first time you use one, Argus a
 
 From then on you act as that Argus account, with its role. A **viewer** can read but not acknowledge or resolve. A member whose [custom role](team-and-roles.md) is limited to some applications or environments uses Argus itself, not Slack. Only link when you started the process yourself in your own Slack: anyone who opens a link while signed in gives that Slack user the power to act as them. Use `/argus unlink` to undo it.
 
+## Ask Argus in Slack
+
+Mention `@Argus` in a channel, or send it a direct message, and ask a question in plain words:
+
+- `@Argus why is the checkout incident open?`
+- `@Argus what changed on web-1 before the disk filled up?`
+- `@Argus what is wrong right now?`
+
+In the thread of an incident's message you can say "this": `@Argus what changed before this?` Argus knows which incident the thread is about.
+
+It is the same assistant as **Ask** in the dashboard (see [AI assistant](ai-assistant.md)): it looks at your incidents, servers, applications, changes, metrics and logs, says how sure it is, and says what it could not check. It cannot change anything. The answer has a short summary, what it found with links to the incidents, servers or applications behind it, what to check next, and the things it looked at.
+
+**You must have linked your account first** (see above). The answer is built from what your Argus account may read, and the question counts against your hourly limit and the workspace's daily allowance, the same as in the dashboard. It is not available to a member whose role is limited to some applications or environments, because the assistant reads the whole workspace. An owner turns the assistant on for the workspace in **Admin → AI**; until then, Argus says it is off.
+
+**Who sees the answer.** In a channel that Argus already posts incidents to, and in a direct message, the answer is posted in the thread, so the team sees it. Everywhere else, only you see it: Slack shows it to you alone, and it disappears when you reload. This keeps data you may read in Argus from landing in a channel whose members may not.
+
+Argus reads only the messages that mention it and the ones sent to it directly. It does not read other messages in your channels.
+
 ## Commands
 
 | Command | What it does |
@@ -86,7 +105,7 @@ If Slack stops accepting Argus's access, for example because someone removed the
 
 In the Slack card, click **Disconnect**. A panel asks you to confirm: Argus stops posting to Slack, removes the Slack channels listed here, and tells Slack to forget its access. Messages already in Slack stay. You can connect again at any time.
 
-You can also remove Argus in Slack under **Apps**; Argus then shows **Reconnect needed**.
+You can also remove Argus in Slack under **Apps**. The next time Argus posts or renews its access, it finds out and shows **Reconnect needed**.
 
 ## What Argus can see and do in Slack
 
@@ -98,8 +117,9 @@ Argus asks for only these permissions:
 | View channels (`channels:read`, `groups:read`) | Show the channel list when you choose where to post. |
 | View people (`users:read`) | Name who clicked a button. |
 | Slash commands (`commands`) | `/argus`. |
+| Mentions and direct messages (`app_mentions:read`, `im:history`, `im:write`) | Receive a question that mentions `@Argus` or is sent to it, and answer in the direct message. |
 
-Argus does not read your channels' messages. It stores the access token it was given, encrypted, and never shows it.
+Argus does not read your channels' history. Slack only sends it the messages that mention `@Argus` and the ones sent to it directly. It stores the access token it was given, encrypted, and never shows it.
 
 ## Troubleshooting
 
@@ -108,6 +128,10 @@ Argus does not read your channels' messages. It stores the access token it was g
 **The message never arrives in a private channel.** Type `/invite @Argus` in that channel. The **Deliveries** list says `not_in_channel` for these.
 
 **A button says "Link your Argus account first".** Open the link it gives you while signed in to Argus and confirm.
+
+**`@Argus` says the assistant is turned off.** An owner turns it on in **Admin → AI**.
+
+**`@Argus` answers only to me, not to the channel.** The channel is not one that Argus posts incidents to. Add it under **Admin → Notifications**, or ask in a direct message.
 
 **A button says your role cannot do that.** Your Argus role does not include acknowledging or resolving incidents. Ask an owner or admin to change it in [Team and roles](team-and-roles.md).
 
