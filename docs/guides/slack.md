@@ -39,13 +39,69 @@ The first message of an incident shows its severity, title, where it is, and the
 
 If an incident opens while a lot of others do (a bad deploy that hits 20 servers), the first five go out one by one and the rest arrive as one summary message, so the channel is not flooded. See [Notifications](notifications.md#chat-and-paging-channels).
 
+## Routing rules
+
+By default each Slack channel gets the incidents at or above its own severity. **Routing rules** let you decide by what the incident is, send one incident to several channels, mention people, and set a fallback. Open **Admin → Notifications → Routing rules** and click **Use routing rules**. Your current channels become rules that behave exactly the same, so nothing changes until you edit them.
+
+A rule has:
+
+- **Conditions.** Leave one empty to match anything. Inside a condition, any listed value is enough. Every condition you fill in must hold.
+
+  | Condition | Matches |
+  |---|---|
+  | Severity | this level and above |
+  | Environment | `production`, `staging`, `development`, `test`, `qa`, or your own |
+  | Kind of problem | Kubernetes, application, server, service on a server, log pattern, uptime check, backup, objective (SLO) |
+  | Application | the application's name |
+  | Kubernetes cluster | the cluster's name |
+  | Namespace | a namespace named in the Kubernetes alerts |
+  | Server | the server's name |
+  | Server label | a label of the server |
+  | Alert rule | the name of an alert rule that fired |
+  | Words | words in the title or the server's name |
+
+  You can use `*` and `?` in a value: `checkout-*`, `prod-*`.
+- **Send to** one or more Slack channels.
+- **Mention**: `@here`, `@channel`, chosen people, or **whoever is on call**. On call means the people the incident's escalation policy pages first, and only those who have linked their Slack account. If nobody has, nothing is mentioned.
+- **Only when the incident** opened, got more severe, has a new problem, is still open (a reminder), or is resolved. Nothing ticked means every event.
+- **Stop after this rule**, to keep later rules from also sending.
+- **Fallback**: a rule with no conditions that sends only when no other rule matched, so an incident is never lost.
+- **Message look** for this rule (see below).
+
+Rules are tried from the top. Every rule that matches sends, and a channel that several rules point at gets one message with their mentions combined. Move rules with the arrows. Example:
+
+| Rule | When | Sends to |
+|---|---|---|
+| Production critical | environment `production`, severity critical only | `#prod-critical`, mentions `@here` and whoever is on call |
+| Kubernetes | kind of problem Kubernetes | `#kubernetes-alerts` |
+| Development infrastructure | environment `development`, kind of problem server, stop | `#dev-infra` |
+| Everything else | fallback | `#alerts` |
+
+**Where does the environment come from?** Argus works it out from the best source it has: the application's own `deployment.environment` setting, then the server's labels (`env:prod`, `staging`, or a label that is just `dev`), then the cluster's name (`prod-eks-1` is production). Names such as `prod`, `prd` and `live` mean production; `stg` and `uat` mean staging; `dev` means development. **Where would an incident go?** at the bottom of the card shows, for any recent incident, what Argus sees about it (including where the environment came from), which rules match and where it would be sent. Nothing is sent. Use it to check a rule before you rely on it.
+
+Rules only decide for Slack channels connected through the Add to Slack button. Other kinds of channel (Teams, PagerDuty, webhooks) keep their own severity filters. Turn routing off with **Turn routing rules off**; your rules are kept.
+
+## Message look
+
+**Admin → Notifications → Message look** controls what a Slack message shows.
+
+- **Look**: **Compact** (a heading and the basics, for busy channels), **Standard** (the facts that matter, what changed before and links) or **Detailed** (everything, including the alert rules, the kind of problem, who has it and when it opened).
+- **Show**: tick or untick any fact: status and who has it, environment, application, cluster, namespace, server, kind of problem, alert rules, assignee, when it opened, what changed before, links to the dashboards.
+- **Your own title and text**: use variables such as `{{service}}`, `{{environment}}`, `{{severity}}`, `{{cluster}}`, `{{namespace}}`, `{{host}}`, `{{rules}}`, `{{assignee}}`, `{{changes}}` and `{{incident_url}}`. For example, `{{service}} is failing in {{environment}}` as the title, and `Runbook: https://wiki.example.com/{{service}}` as extra text. What a variable contains cannot change the message's formatting or mention anyone.
+- **Preview** shows exactly what will be posted, for a sample incident or any of your recent incidents, and updates as you change things.
+- **Send test** posts the message to a channel you choose, marked as a test and without working buttons.
+
+A routing rule can have its own look; otherwise the workspace's look applies. Links go to the incident, and, depending on what the incident is, to the server, the application, the cluster and its logs.
+
+The first message of an incident always shows where it stands now. When someone acknowledges it, takes it, snoozes it or resolves it, in Slack, in Argus or in the app, the message is edited to say who, within about 15 seconds. It is only edited when what it shows has changed.
+
 ## The buttons
 
 Each open incident has three buttons:
 
 | Button | What it does |
 |---|---|
-| **Acknowledge** | Marks the incident acknowledged and stops the "still open" reminders. |
+| **Acknowledge** | Marks the incident acknowledged and stops the "still open" reminders. The message then shows who acknowledged it. |
 | **Snooze 1 h** | Acknowledges it and silences escalation messages for an hour. |
 | **Resolve** | Resolves it, after a confirmation. If your workspace requires fields before an incident is resolved, Argus tells you to fill them in on the incident page. |
 
