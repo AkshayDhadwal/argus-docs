@@ -1,6 +1,6 @@
 # Ticketing
 
-Connect Jira, GitHub, GitLab, Linear, ServiceNow, Zendesk or Freshservice, and an incident gets one ticket that stays in step with it.
+Connect Jira, GitHub, GitLab, Linear, ServiceNow, Zendesk or Freshservice, or any tool of your own through a [custom webhook](#custom-webhook), and an incident gets one ticket that stays in step with it.
 
 ## Connect a tool
 
@@ -15,8 +15,38 @@ Owners and admins open **Admin → Ticketing**, pick the tool and fill in the ad
 | ServiceNow | instance address and user name | the password or token |
 | Zendesk | site address and account email | an API token |
 | Freshservice | site address and a requester email | an API key |
+| Custom (webhook) | the address your endpoint listens on | a signing secret you choose (at least 16 characters) |
 
 You can also set labels, a Jira issue type and a done transition, and choose a severity from which Argus creates tickets automatically.
+
+## Custom webhook
+
+For a tool that is not listed (Azure DevOps, Asana, Trello, an in-house tracker), choose **Custom (webhook)**. Argus calls an `https://` address of yours; your code does what it likes with the ticket and answers.
+
+**What Argus sends.** A `POST` with a JSON body, once for each step:
+
+| Event | When | Body |
+|---|---|---|
+| `ticket.ping` | when you connect (to test it) | `{"event": "ticket.ping"}` |
+| `ticket.create` | a ticket is made for an incident | `{"event": "ticket.create", "ticket": {"title", "body", "severity", "labels", "incident_id", "incident_url"}}` |
+| `ticket.comment` | a note, acknowledgement or other update | `{"event": "ticket.comment", "ticket": {"id"}, "comment": {"text"}}` |
+| `ticket.resolve` | the incident is resolved | `{"event": "ticket.resolve", "ticket": {"id"}, "note"}` |
+
+Answer any `2xx`. To `ticket.create` answer with the ticket's id and, if you have one, its link, so Argus can show it and use the id from then on:
+
+```json
+{"id": "CASE-9", "url": "https://tickets.example.com/CASE-9"}
+```
+
+**Check that a request is from Argus.** Each request has `X-Argus-Timestamp` and `X-Argus-Signature: sha256=<hex>`, where the signature is the HMAC-SHA256 of `<timestamp>.<body>` with your signing secret. Compute it the same way and compare, and refuse old timestamps (a few minutes) so a copied request cannot be replayed. The secret is stored encrypted and never shown again.
+
+**Send changes back.** After you connect, Argus shows a webhook address once. When something happens to the ticket in your tool, `POST` this to it:
+
+```json
+{"id": "CASE-9", "status": "resolved", "comment": "restarted the pool", "author": "bob"}
+```
+
+`comment` becomes a note on the incident, and `status` of `resolved`, `closed`, `solved` or `done` resolves it (`open` or `reopened` only adds a note; the incident stays as it is). Both fields are optional. The secret address in the URL is what protects this route, so treat it like a password; make a new one from the connector if it leaks.
 
 ## Tickets from incidents
 
