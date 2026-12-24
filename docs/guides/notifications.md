@@ -40,6 +40,19 @@ Argus asks Discord for one thing only: an incoming webhook for the channel you p
 
 If you do not see **Connect Discord**, the operator of your Argus server has not set Discord up yet; you can still paste a webhook address.
 
+### PagerDuty two-way sync
+
+Argus opens and resolves a PagerDuty alert for each incident. With two-way sync on, it also listens to PagerDuty: when someone **acknowledges** or **resolves** the alert there, the Argus incident is acknowledged or resolved too, and the Slack and Discord messages follow. The timeline and audit log say it was done **via PagerDuty**, and name the person.
+
+Turn it on from the PagerDuty channel's row in **Admin → Notifications**, with **Two-way sync**:
+
+1. Click **Make the webhook address** and copy it. It is shown once; a new address replaces the old one.
+2. In PagerDuty open **Integrations → Generic Webhooks (v3) → New Webhook**. Paste the address, choose the scope (the account or one service), tick **incident.acknowledged** and **incident.resolved**, and save.
+3. PagerDuty shows a **signing secret** for the webhook. Paste it into Argus and click **Save**. With a secret stored, Argus ignores any request that is not signed by PagerDuty.
+4. In PagerDuty choose **Send test event**. The panel shows when it arrives.
+
+Only alerts Argus opened are acted on; alerts from other tools, and alerts of another workspace, are ignored. A repeat does nothing, and Argus resolving an incident does not loop back. The person named is the one PagerDuty reports; they are shown as, for example, "Jane Doe (PagerDuty)", not matched to an Argus account.
+
 ### Which incidents a channel gets
 
 - **Send** sets the lowest severity: every incident, warning and above, high and critical, or critical only.
