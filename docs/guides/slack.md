@@ -119,7 +119,7 @@ A viewer, or a member whose role lacks the permission, is told so and nothing ch
 
 ### Link your Slack account first
 
-A button only works for someone Argus knows. The first time you use one, Argus answers privately with a **Link my account** link. To link ahead of time, type `/argus link`.
+A button only works for someone Argus knows. The person who connects Slack is linked automatically, because they are signed in to Argus and approve the app in Slack. Everyone else is asked once: the first time they use a button or mention `@Argus`, Argus answers privately with a **Link my account** link. To link ahead of time, type `/argus link`.
 
 1. Open the link while signed in to Argus. It works once and expires after 15 minutes.
 2. Check the page: it names the **Slack user** and the **Argus account** that will be tied together.
@@ -139,7 +139,7 @@ In the thread of an incident's message you can say "this": `@Argus what changed 
 
 It is the same assistant as **Ask** in the dashboard (see [AI assistant](ai-assistant.md)): it looks at your incidents, servers, applications, changes, metrics and logs, says how sure it is, and says what it could not check. It cannot change anything. The answer has a short summary, what it found with links to the incidents, servers or applications behind it, what to check next, and the things it looked at.
 
-**You must have linked your account first** (see above). The answer is built from what your Argus account may read, and the question counts against your hourly limit and the workspace's daily allowance, the same as in the dashboard. It is not available to a member whose role is limited to some applications or environments, because the assistant reads the whole workspace. An owner turns the assistant on for the workspace in **Admin → AI**; until then, Argus says it is off.
+**You must have linked your account first** (see above). The answer is built from what your Argus account may read, and the question counts against your hourly limit and the workspace's daily allowance, the same as in the dashboard. It is not available to a member whose role is limited to some applications or environments, because the assistant reads the whole workspace. The assistant is on by default; if an owner has turned it off in **Admin → AI**, Argus says so.
 
 **Who sees the answer.** In a channel that Argus already posts incidents to, and in a direct message, the answer is posted in the thread, so the team sees it. Everywhere else, only you see it: Slack shows it to you alone, and it disappears when you reload. This keeps data you may read in Argus from landing in a channel whose members may not.
 
@@ -151,7 +151,7 @@ Argus reads only the messages that mention it and the ones sent to it directly. 
 
 | Command | What it does |
 |---|---|
-| `/argus link` | Connect your Slack account to your Argus account (needed once). |
+| `/argus link` | Connect your Slack account to your Argus account (only needed if you were not asked to when you first used a button or `@Argus`; the person who connected Slack is linked already). |
 | `/argus status` | Open incidents by severity. |
 | `/argus incidents` | The latest five open incidents, with links. |
 | `/argus unlink` | Disconnect your Slack account from Argus. |
@@ -209,7 +209,7 @@ Argus does not read your channels' history. Slack only sends it the messages tha
 
 **A button says "Link your Argus account first".** Open the link it gives you while signed in to Argus and confirm.
 
-**`@Argus` says the assistant is turned off.** An owner turns it on in **Admin → AI**.
+**`@Argus` says the assistant is turned off.** An owner turned it off; they can turn it on again in **Admin → AI**.
 
 **`@Argus` answers only to me, not to the channel.** The channel is not one that Argus posts incidents to. Add it under **Admin → Notifications**, or ask in a direct message.
 
