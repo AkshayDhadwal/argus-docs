@@ -24,7 +24,7 @@ Owners and admins add destinations under **Admin → Notifications**. Each one g
 | **Slack** | Click **Add to Slack** and approve. Buttons, threads and `@Argus` chat. See [Slack](slack.md). |
 | **Slack (incoming webhook)** | Paste a webhook address from Slack. Plain messages only. |
 | **Microsoft Teams** | The address of a Workflows webhook. |
-| **Discord** | Click **Connect Discord**, pick a server and a channel, approve. Posts only (no buttons). Or paste a channel webhook address. See [Discord](#discord). |
+| **Discord** | Click **Add to Discord** and approve the bot. Buttons, threads and routing rules. See [Discord](discord.md). Or paste a channel webhook address for plain messages. |
 | **Google Chat** | A space webhook address. |
 | **PagerDuty** | The integration (routing) key of an Events API v2 integration. Incidents trigger and resolve one alert each. |
 | **Opsgenie** | The region and an API integration key. Incidents create and close one alert each. |
@@ -32,9 +32,9 @@ Owners and admins add destinations under **Admin → Notifications**. Each one g
 
 Addresses and keys are stored encrypted and are never shown again. **Send test** on a channel sends a sample incident and tells you straight away whether the other side accepted it.
 
-### Discord
+### Discord (messages only)
 
-Click **Connect Discord** (Admin → Notifications). Discord asks which server and channel Argus may post to; approve, and you come back to Argus with a new channel called "Discord channel …" and a short message in Discord saying it is connected. It gets incidents at **warning** and above; rename it or change that in the table, the same as any other channel. To post to another channel, click **Connect Discord** again.
+For buttons, threads and routing rules, use the [Discord bot](discord.md). For plain messages in one channel, click **Connect a channel** (Admin → Notifications). Discord asks which server and channel Argus may post to; approve, and you come back to Argus with a new channel called "Discord channel …" and a short message in Discord saying it is connected. It gets incidents at **warning** and above; rename it or change that in the table, the same as any other channel. To post to another channel, click **Connect Discord** again.
 
 Argus asks Discord for one thing only: an incoming webhook for the channel you pick. It does not join your server as a bot and cannot read messages. **Removing** the channel in Argus also deletes that webhook in Discord. A channel you made by pasting a webhook address yourself is left alone when you remove it. You can also revoke Argus any time in Discord under the channel's **Integrations**.
 
