@@ -4,7 +4,7 @@
 
 ## Turn it on
 
-An owner turns it on under **Admin → AI** ("Use the AI assistant"). It is off by default, separately from the AI server audit.
+It is on by default in every workspace, separately from the AI server audit. An owner can turn it off (and on again) under **Admin → AI** ("Use the AI assistant").
 
 ## What it reads, and what leaves Argus
 
