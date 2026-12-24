@@ -1,6 +1,6 @@
 # Ticketing
 
-Connect Jira, GitHub, GitLab, Linear, ServiceNow, Zendesk or Freshservice, or any tool of your own through a [custom webhook](#custom-webhook), and an incident gets one ticket that stays in step with it.
+Connect Jira, GitHub, or any tool of your own through a [custom webhook](#custom-webhook), and an incident gets one ticket that stays in step with it. Need another tool? Use **Request an integration** on the Ticketing page and tell us which one.
 
 ## Connect a tool
 
@@ -10,11 +10,6 @@ Owners and admins open **Admin → Ticketing**, pick the tool and fill in the ad
 |---|---|---|
 | Jira | project key such as `OPS`, and the account email | an API token from id.atlassian.com |
 | GitHub | `owner/name` | a personal access token with Issues read and write |
-| GitLab | project path | an access token with the `api` scope |
-| Linear | team key such as `ENG` | a personal API key |
-| ServiceNow | instance address and user name | the password or token |
-| Zendesk | site address and account email | an API token |
-| Freshservice | site address and a requester email | an API key |
 | Custom (webhook) | the address your endpoint listens on | a signing secret you choose (at least 16 characters) |
 
 You can also set labels, a Jira issue type and a done transition, and choose a severity from which Argus creates tickets automatically.
