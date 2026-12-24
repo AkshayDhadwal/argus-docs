@@ -30,6 +30,8 @@ Owners and admins add destinations under **Admin → Notifications**. Each one g
 | **Opsgenie** | The region and an API integration key. Incidents create and close one alert each. |
 | **Webhook (signed)** | Your own endpoint. Each request carries an `X-Argus-Signature` you verify. See [API](api.md#outgoing-webhooks). |
 
+**Need a tool that is not listed?** Use **Request an integration** at the bottom of the chat apps section (or [contact support](https://app.onebyphantom.com/support?topic=integration)) and tell us which one. Anything that can receive an HTTPS request already works through **Webhook (signed)**.
+
 Addresses and keys are stored encrypted and are never shown again. **Send test** on a channel sends a sample incident and tells you straight away whether the other side accepted it.
 
 ### Discord (messages only)
@@ -39,6 +41,19 @@ For buttons, threads and routing rules, use the [Discord bot](discord.md). For p
 Argus asks Discord for one thing only: an incoming webhook for the channel you pick. It does not join your server as a bot and cannot read messages. **Removing** the channel in Argus also deletes that webhook in Discord. A channel you made by pasting a webhook address yourself is left alone when you remove it. You can also revoke Argus any time in Discord under the channel's **Integrations**.
 
 If you do not see **Connect Discord**, the operator of your Argus server has not set Discord up yet; you can still paste a webhook address.
+
+### PagerDuty two-way sync
+
+Argus opens and resolves a PagerDuty alert for each incident. With two-way sync on, it also listens to PagerDuty: when someone **acknowledges** or **resolves** the alert there, the Argus incident is acknowledged or resolved too, and the Slack and Discord messages follow. The timeline and audit log say it was done **via PagerDuty**, and name the person.
+
+Turn it on from the PagerDuty channel's row in **Admin → Notifications**, with **Two-way sync**:
+
+1. Click **Make the webhook address** and copy it. It is shown once; a new address replaces the old one.
+2. In PagerDuty open **Integrations → Generic Webhooks (v3) → New Webhook**. Paste the address, choose the scope (the account or one service), tick **incident.acknowledged** and **incident.resolved**, and save.
+3. PagerDuty shows a **signing secret** for the webhook. Paste it into Argus and click **Save**. With a secret stored, Argus ignores any request that is not signed by PagerDuty.
+4. In PagerDuty choose **Send test event**. The panel shows when it arrives.
+
+Only alerts Argus opened are acted on; alerts from other tools, and alerts of another workspace, are ignored. A repeat does nothing, and Argus resolving an incident does not loop back. The person named is the one PagerDuty reports; they are shown as, for example, "Jane Doe (PagerDuty)", not matched to an Argus account.
 
 ### Which incidents a channel gets
 
