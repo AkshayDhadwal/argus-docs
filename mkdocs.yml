@@ -84,6 +84,7 @@ nav:
       - Alert rules: guides/alert-rules.md
       - Notifications: guides/notifications.md
       - Slack: guides/slack.md
+      - Discord: guides/discord.md
       - Deploy markers: guides/deploys.md
       - Capacity and forecasts: guides/capacity.md
       - Security findings: guides/security.md
