@@ -30,6 +30,8 @@ Owners and admins add destinations under **Admin → Notifications**. Each one g
 | **Opsgenie** | The region and an API integration key. Incidents create and close one alert each. |
 | **Webhook (signed)** | Your own endpoint. Each request carries an `X-Argus-Signature` you verify. See [API](api.md#outgoing-webhooks). |
 
+**Need a tool that is not listed?** Use **Request an integration** at the bottom of the chat apps section (or [contact support](https://app.onebyphantom.com/support?topic=integration)) and tell us which one. Anything that can receive an HTTPS request already works through **Webhook (signed)**.
+
 Addresses and keys are stored encrypted and are never shown again. **Send test** on a channel sends a sample incident and tells you straight away whether the other side accepted it.
 
 ### Discord (messages only)
